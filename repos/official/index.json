@@ -1,0 +1,83 @@
+{
+  "version": 1,
+  "name": "Maru Official",
+  "description": "The official Maru plugin repo: anime, manga and torrent sources.",
+  "plugins": [
+    {
+      "id": "fm.hianime.source",
+      "name": "HiAnime",
+      "version": 1,
+      "versionName": "1.0.0",
+      "pluginApi": ">=1.0 <2.0",
+      "minHostApi": 1,
+      "lang": "en",
+      "description": "HiAnime (hianime.fm) anime provider supporting SUB/DUB, ZokoAnime, and MegaPlay streams.",
+      "download": "plugins/hianime-plugin.zip",
+      "sha256": "0a92f041af5852cc3530b51beee2835c9c260590da44041142af0a3cda7b0e76"
+    },
+    {
+      "id": "to.nekobt.source",
+      "name": "nekoBT",
+      "version": 2,
+      "versionName": "1.0.1",
+      "pluginApi": ">=1.0 <2.0",
+      "minHostApi": 1,
+      "lang": "en",
+      "description": "nekoBT (nekobt.to) anime torrent indexer providing batch and episode releases with group, language, seeder, and file list metadata.",
+      "download": "plugins/nekobt-plugin.zip",
+      "sha256": "42240a472e5ec1db0774b27c5d51324de7b2a3d543503b99c4666f533886f407",
+      "mediaType": "anime",
+      "torrent": true
+    },
+    {
+      "id": "site.witanime.source",
+      "name": "WitAnime",
+      "version": 2,
+      "versionName": "1.1.0",
+      "pluginApi": ">=1.0 <2.0",
+      "minHostApi": 1,
+      "lang": "ar",
+      "description": "WitAnime (witanime.site) Arabic anime provider supporting YonaPlay/Dotplay, Videas, HGCloud, Videa, MP4Upload, OK.ru, 4shared, and Mega streams.",
+      "download": "plugins/witanime-plugin.zip",
+      "sha256": "200a0c90e6eb05b34b9e46d0ac9e1e29e79704db86310d5dd58bc0b4dfc24a13"
+    },
+    {
+      "id": "to.comix.source",
+      "name": "Comix.to",
+      "version": 1,
+      "versionName": "1.0.0",
+      "pluginApi": ">=1.0 <2.0",
+      "minHostApi": 1,
+      "lang": "en",
+      "description": "Comix.to Manga, Manhwa, and Manhua provider with signed API queries, encrypted v2 response decoding, multi-page chapter listings, and direct page image resolution.",
+      "download": "plugins/comix-plugin.zip",
+      "sha256": "ed9a3f4b4ab237cb94651fe31e0fdb258830de0ab09f029ef6c5966f4ca906cc",
+      "mediaType": "manga"
+    },
+    {
+      "id": "net.mangaball.source",
+      "name": "MangaBall",
+      "version": 1,
+      "versionName": "1.0.0",
+      "pluginApi": ">=1.0 <2.0",
+      "minHostApi": 1,
+      "lang": "en",
+      "description": "MangaBall Manga, Manhwa, and Webtoon provider with paginated search, metadata, multi-source chapter deduplication (preferring cdn_2), and direct page resolution.",
+      "download": "plugins/mangaball-plugin.zip",
+      "sha256": "c43cc2c9630114d2cf2bd3c333235a847cbe698f4e743d88b13838775ae47d80",
+      "mediaType": "manga"
+    },
+    {
+      "id": "maru.reference.http",
+      "name": "Reference HTTP+HTML Source",
+      "version": 1,
+      "versionName": "1.0.0",
+      "pluginApi": ">=1.0 <2.0",
+      "minHostApi": 1,
+      "lang": "en",
+      "description": "Reference plugin demonstrating host.http, host.html, and host.settings.",
+      "download": "plugins/reference-plugin.zip",
+      "sha256": "bdc26de177332a5c118fe0ac802de3a60185e281906fbd1d14b50a282e953e65"
+    }
+  ]
+}
