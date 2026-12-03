@@ -5,10 +5,10 @@
   --glass:rgba(255,255,255,.055);--glass2:rgba(255,255,255,.1);--line:rgba(255,255,255,.1);
   --green:#34d399;
   --ease:cubic-bezier(.2,.8,.2,1);
-  --display:"Bricolage","Noto Kufi Arabic",system-ui,sans-serif;--body:"Noto","Noto Sans Arabic",system-ui,sans-serif;
+  --display:"Bricolage","Alexandria",system-ui,sans-serif;--body:"Noto","Noto Sans Arabic",system-ui,sans-serif;
 }
 *{box-sizing:border-box;margin:0;padding:0}
-html{scroll-behavior:smooth;-webkit-text-size-adjust:100%}
+html{scroll-behavior:smooth;-webkit-text-size-adjust:100%;scroll-padding-top:96px;overflow-x:hidden}
 body{background:var(--bg);color:var(--ink);font-family:var(--body);line-height:1.6;overflow-x:hidden;-webkit-font-smoothing:antialiased}
 img{display:block;max-width:100%}
 a{color:inherit;text-decoration:none}
@@ -113,8 +113,14 @@ footer{display:flex;justify-content:space-between;gap:1rem;flex-wrap:wrap;align-
 .reveal.in{opacity:1;transform:none;filter:none}
 .d1{transition-delay:.1s}.d2{transition-delay:.2s}.d3{transition-delay:.3s}
 
+@media (max-width:1100px) and (min-width:901px){
+  .hero{gap:1.2rem}
+  .hero h1{font-size:clamp(3.2rem,7.6vw,5.6rem)}
+  .hero-phones .phone{width:min(46%,240px)}
+  .links{gap:1rem}
+}
 @media (max-width:900px){
-  .links a:not(.btn){display:none}.links{padding:.35rem}
+  .links a:not(.btn){display:none}.links{padding:.35rem;gap:.8rem}
   .hero{grid-template-columns:1fr;padding-top:7rem;text-align:left}
   .hero-phones{height:520px}
   .hero-phones .phone{width:46%}
@@ -125,6 +131,22 @@ footer{display:flex;justify-content:space-between;gap:1rem;flex-wrap:wrap;align-
   .facts{grid-template-columns:1fr}
   .split{grid-template-columns:1fr}
   .intro{padding-top:6rem}
+  .hero h1{font-size:clamp(2.9rem,13vw,4.6rem)}
+}
+@media (max-width:430px){
+  .nav{top:10px;padding:0 10px}
+  .brand{padding-inline-end:1rem;gap:.6rem}
+  .brand b{font-size:1rem}
+  .ring{width:32px;height:32px}
+  .ring::after{width:15px;height:15px;border-width:2px}
+  .links{gap:.5rem}
+  .lang-toggle{padding:.5rem .75rem;font-size:.85rem}
+  .btn.sm{padding:.5rem .9rem;font-size:.85rem}
+  .hero{padding:6rem 16px 3rem}
+  .hero-phones{height:430px;min-height:400px}
+  .glass-card{border-radius:28px}
+  .repo-card{padding:1.2rem 1.1rem;border-radius:22px}
+  .repo-add{width:100%}
 }
 @media (prefers-reduced-motion:reduce){
   *{animation:none!important;transition:none!important}
@@ -137,14 +159,18 @@ footer{display:flex;justify-content:space-between;gap:1rem;flex-wrap:wrap;align-
 
 /* ---------- Arabic / RTL ---------- */
 html[lang=ar] body{line-height:1.75}
-html[lang=ar] h1,html[lang=ar] h2,html[lang=ar] h3{letter-spacing:0;line-height:1.25}
-html[lang=ar] .eyebrow,html[lang=ar] .num{letter-spacing:.02em}
+html[lang=ar] h1,html[lang=ar] h2,html[lang=ar] h3{letter-spacing:0;line-height:1.35;font-weight:700}
+html[lang=ar] .eyebrow,html[lang=ar] .num{letter-spacing:0}
 html[lang=ar] .lead{line-height:1.9}
+html[lang=ar] .track{letter-spacing:0}
+html[lang=ar] .facts b,html[lang=ar] .repo-info h3,html[lang=ar] .rp-top b{line-height:1.5}
 html[dir=rtl] .step{transform:translateX(-18px)}
 html[dir=rtl] .step.on{transform:none}
 html[dir=rtl] .track span::after{margin-left:0;margin-inline-start:2.6rem}
 html[dir=rtl] .hero{text-align:right}
 html[dir=rtl] .cta{justify-content:flex-start}
+html[dir=rtl] .rail{direction:rtl}
+html[dir=rtl] .repo-url{direction:ltr;text-align:end}
 @media (max-width:900px){html[dir=rtl] .hero{text-align:right}}
 
 /* ---------- plugin repos ---------- */
