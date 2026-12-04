@@ -1,120 +1,120 @@
 (()=>{
+  const $=(s,r=document)=>r.querySelector(s), $$=(s,r=document)=>[...r.querySelectorAll(s)];
   const reduce=matchMedia('(prefers-reduced-motion: reduce)').matches;
+  const REL='https://github.com/Torch121/Maru-releases/releases';
 
-  /* ---------- i18n ---------- */
-  const I18N={
-    en:{
-      "nav.features":"Features","nav.plugins":"Plugins","nav.repos":"Repos","nav.screens":"Screens","nav.download":"Download",
-      "hero.eyebrow":"Android · Pure Kotlin",
-      "hero.title":'Watch.<br>Read.<br><span class="soft">Keep track.</span>',
-      "hero.lead":"Maru is one calm app for anime and manga. A glass interface, a proper player, a proper reader, and your lists synced to AniList and MyAnimeList.",
-      "hero.get":"Get Maru","hero.how":"See how it works",
-      "ticker.hls":"HLS streams","ticker.plugins":"QuickJS plugins","ticker.reader":"Manga reader","ticker.offline":"Offline downloads","ticker.amoled":"AMOLED theme",
-      "intro.title":"An app that gets out of the way.",
-      "intro.body":"Everything in Maru sits on soft glass surfaces over a dark canvas. Big touch targets, rounded shapes, one floating tab bar. The artwork does the talking.",
-      "s1.num":"01 · Explore","s1.title":"Start where you left off.","s1.body":"A featured card, your continue list, and a one-tap +1 to mark the next episode or chapter. Anime and manga live side by side.",
-      "s2.num":"02 · Details","s2.title":"Everything about a title, one tap from playing.","s2.body":"Status, rating, next episode countdown, quick track and per-series settings. Pick a source or let Maru choose one for you.",
-      "s3.num":"03 · Anime","s3.title":"A catalog you can bend to your taste.","s3.body":"Trending, seasonal and top rated. Filter by genre, hide what is already in your library, roll a random pick, and choose two, three or four columns.",
-      "s4.num":"04 · Manga","s4.title":"Covers first, noise last.","s4.body":"The same catalog tools for manga, with a reader built for long sessions and chapter downloads for when you are offline.",
-      "s5.num":"05 · Player","s5.title":"A player that knows what you came for.","s5.body":"ExoPlayer with HLS support. Browse a theme queue of openings and endings, shuffle, loop, go fullscreen and tune the stream.",
-      "s6.num":"06 · Library","s6.title":"Your lists, synced.","s6.body":"Watching, plan to watch, completed, on hold, dropped. Hours watched, chapters read and streaks at a glance. Sync with AniList and MyAnimeList.",
-      "s7.num":"07 · Settings","s7.title":"Your app, your rules.","s7.body":"Downloads, player gestures and subtitles, reader comfort, AMOLED and blur, app lock, backup, tracking and developer tools. Searchable, so nothing hides.",
-      "plugins.eyebrow":"Sources & Plugins","plugins.title":"Maru ships empty. On purpose.",
-      "plugins.body":"There are no built-in content sources. You install the plugins you want, written for the QuickJS engine, and Maru runs them in a sandboxed runtime. The app stays small and the choice stays yours.",
-      "plugins.f1":"Lightweight plugin runtime","plugins.f2t":"Your sources","plugins.f2":"Install, update, remove anytime","plugins.f3t":"Auto select","plugins.f3":"Or pick a source per series",
-      "repos.eyebrow":"Plugin Repos","repos.title":"More plugins, one tap away.",
-      "repos.body":"A repo is a list of plugins anyone can maintain. Add one and Maru shows every plugin inside, ready to install. Tap a repo below and it opens straight in Maru, which asks for your permission before saving it.",
-      "repos.official.meta":"6 plugins · anime, manga & torrents · Arabic & English",
-      "repos.add":"Add to Maru",
-      "repos.hint":"This needs Maru installed on your phone.","repos.hint.link":"Get it here first.",
-      "repos.inside":"Inside the official repo","repos.loading":"Loading plugins…","repos.error":"Could not load the plugin list right now.",
-      "trackers.title":"Tracking that just works.","trackers.body":"Link AniList or MyAnimeList and Maru keeps progress, scores and statuses in step. Mark an episode and it is saved everywhere.",
-      "trackers.c1":"Sync now","trackers.c2":"Conflict handling",
-      "gallery.title":"Every screen.","gallery.explore":"Explore","gallery.details":"Details","gallery.player":"Player","gallery.anime":"Anime","gallery.manga":"Manga","gallery.library":"Library","gallery.settings":"Settings",
-      "final.title":"Meet Maru.","final.body":"Free to try. Updates arrive from the official releases page.","final.cta":"Download for Android",
-      "footer.note":"Maru does not host or provide any content. Anime and manga artwork belongs to its respective owners.",
-      "alt.library":"Maru library screen","alt.explore":"Maru Explore screen with featured One Piece card","alt.anime":"Maru anime catalog",
-      "badge.anime":"anime","badge.manga":"manga","badge.torrent":"torrent"
-    },
-    ar:{
-      "nav.features":"المميزات","nav.plugins":"الإضافات","nav.repos":"المستودعات","nav.screens":"الشاشات","nav.download":"تحميل",
-      "hero.eyebrow":"أندرويد · كوتلن خالص",
-      "hero.title":'شاهد.<br>اقرأ.<br><span class="soft">تابع قائمتك.</span>',
-      "hero.lead":"مارو تطبيق واحد هادئ يجمع لك الأنمي والمانجا معًا. واجهة زجاجية أنيقة، مشغّل متكامل، قارئ مريح، وقوائمك متزامنة تلقائيًا مع AniList وMyAnimeList.",
-      "hero.get":"حمّل مارو","hero.how":"شاهد كيف يعمل",
-      "ticker.hls":"بث HLS","ticker.plugins":"إضافات QuickJS","ticker.reader":"قارئ مانجا","ticker.offline":"تحميل بلا إنترنت","ticker.amoled":"سمة AMOLED",
-      "intro.title":"تطبيق لا يقف في طريقك.",
-      "intro.body":"كل شيء في مارو يجلس على أسطح زجاجية ناعمة فوق خلفية داكنة. أزرار كبيرة سهلة اللمس، زوايا دائرية، وشريط تنقل عائم واحد. الأغلفة هي من يتحدث.",
-      "s1.num":"01 · استكشاف","s1.title":"أكمل من حيث توقفت.","s1.body":"بطاقة مميزة، قائمة متابعتك، وزر +1 بلمسة واحدة لتسجيل الحلقة أو الفصل التالي. الأنمي والمانجا جنبًا إلى جنب.",
-      "s2.num":"02 · التفاصيل","s2.title":"كل ما يخص العمل، على بُعد لمسة من التشغيل.","s2.body":"الحالة، التقييم، العد التنازلي للحلقة القادمة، تتبع سريع وإعدادات خاصة بكل عمل. اختر المصدر بنفسك أو دع مارو يختار لك.",
-      "s3.num":"03 · الأنمي","s3.title":"كتالوج يتشكل على ذوقك.","s3.body":"الأكثر رواجًا، إصدارات الموسم، والأعلى تقييمًا. صفِّ حسب النوع، وأخفِ ما هو موجود في مكتبتك، واسحب اختيارًا عشوائيًا، وحدد عمودين أو ثلاثة أو أربعة.",
-      "s4.num":"04 · المانجا","s4.title":"الأغلفة أولًا، والضجيج آخرًا.","s4.body":"أدوات الكتالوج نفسها للمانجا، مع قارئ مصمم للجلسات الطويلة وتحميل الفصول لقراءتها دون اتصال.",
-      "s5.num":"05 · المشغّل","s5.title":"مشغّل يعرف ما جئت من أجله.","s5.body":"مشغّل ExoPlayer مع دعم بث HLS. تصفح قائمة الشارات الافتتاحية والختامية، شغّل عشوائيًا، كرّر، انتقل إلى ملء الشاشة واضبط البث على مزاجك.",
-      "s6.num":"06 · المكتبة","s6.title":"قوائمك، متزامنة دائمًا.","s6.body":"قيد المشاهدة، في الخطة، مكتمل، متوقف مؤقتًا، متروك. ساعات المشاهدة والفصول المقروءة وسلاسل المواظبة في لمحة واحدة. مزامنة مع AniList وMyAnimeList.",
-      "s7.num":"07 · الإعدادات","s7.title":"تطبيقك، بقواعدك.","s7.body":"التحميلات، إيماءات المشغّل والترجمات، راحة القراءة، سمة AMOLED والتمويه، قفل التطبيق، النسخ الاحتياطي، التتبع وأدوات المطور. كل شيء قابل للبحث، فلا شيء يختبئ عنك.",
-      "plugins.eyebrow":"المصادر والإضافات","plugins.title":"مارو يأتي فارغًا. عن قصد.",
-      "plugins.body":"لا توجد مصادر محتوى مدمجة. أنت من يثبّت الإضافات التي تريدها، المكتوبة لمحرك QuickJS، ويشغّلها مارو في بيئة معزولة وآمنة. يبقى التطبيق خفيفًا، ويبقى الخيار لك.",
-      "plugins.f1":"محرك إضافات خفيف وسريع","plugins.f2t":"مصادرك أنت","plugins.f2":"ثبّت وحدّث واحذف متى شئت","plugins.f3t":"اختيار تلقائي","plugins.f3":"أو حدد مصدرًا لكل عمل",
-      "repos.eyebrow":"مستودعات الإضافات","repos.title":"إضافات أكثر، بلمسة واحدة.",
-      "repos.body":"المستودع قائمة إضافات يمكن لأي شخص إنشاؤها ومشاركتها. أضِف مستودعًا وسيعرض لك مارو كل الإضافات بداخله جاهزة للتثبيت. اضغط على المستودع بالأسفل ليُفتح مباشرة في مارو، وسيطلب منك التطبيق الإذن قبل حفظه.",
-      "repos.official.meta":"6 إضافات · أنمي ومانجا وتورنت · بالعربية والإنجليزية",
-      "repos.add":"أضف إلى مارو",
-      "repos.hint":"تحتاج إلى تثبيت مارو على هاتفك أولًا.","repos.hint.link":"حمّله من هنا.",
-      "repos.inside":"داخل المستودع الرسمي","repos.loading":"جارٍ تحميل الإضافات…","repos.error":"تعذّر تحميل قائمة الإضافات حاليًا.",
-      "trackers.title":"تتبع يعمل دون عناء.","trackers.body":"اربط AniList أو MyAnimeList وسيحافظ مارو على تطابق تقدمك ودرجاتك وحالاتك. سجّل حلقة واحدة وستُحفظ في كل مكان.",
-      "trackers.c1":"مزامنة فورية","trackers.c2":"معالجة التعارضات",
-      "gallery.title":"كل الشاشات.","gallery.explore":"استكشاف","gallery.details":"التفاصيل","gallery.player":"المشغّل","gallery.anime":"الأنمي","gallery.manga":"المانجا","gallery.library":"المكتبة","gallery.settings":"الإعدادات",
-      "final.title":"تعرّف على مارو.","final.body":"جرّبه مجانًا. تصلك التحديثات من صفحة الإصدارات الرسمية.","final.cta":"حمّل لأندرويد",
-      "footer.note":"مارو لا يستضيف أي محتوى ولا يوفّره. أغلفة الأنمي والمانجا ملك لأصحابها.",
-      "alt.library":"شاشة المكتبة في مارو","alt.explore":"شاشة استكشاف مارو مع بطاقة ون بيس المميزة","alt.anime":"كتالوج الأنمي في مارو",
-      "badge.anime":"أنمي","badge.manga":"مانجا","badge.torrent":"تورنت"
-    }
+  /* ---------- i18n: English is read from the HTML, Arabic lives here ---------- */
+  const AR={
+    "skip":"انتقل إلى المحتوى",
+    "nav.features":"المميزات","nav.player":"المشغّل","nav.plugins":"الإضافات","nav.screens":"لقطات الشاشة","nav.faq":"الأسئلة الشائعة","nav.download":"تحميل",
+    "hero.title":"أنمي ومانجا. في مكان واحد.",
+    "hero.lead":"اكتشف، شاهد، اقرأ، وتابع تقدمك في تطبيق أندرويد واحد صُمّم حولك.",
+    "hero.get":"حمّل لأندرويد","hero.src":"عرض على GitHub","hero.req":"يتطلب أندرويد 8.0 أو أحدث",
+    "f.kicker":"التطبيق","f.title":"أربعة أشياء، مُتقنة.","f.lead":"بُني مارو حول ما تفعله كل يوم: تجد عملًا، تشاهده، تقرؤه، وتُبقي قوائمك محدّثة.",
+    "d.title":"اكتشف","d.body":"تصفّح الأعمال الرائجة وإصدارات الموسم، واحصل على ترشيحات تُحسب على جهازك، وصفِّ كتالوجات الأنمي والمانجا كما تحب.",
+    "d.l1":"صفحة استكشاف قابلة للتخصيص: أعد ترتيب الصفوف أو أخفِها","d.l2":"ترشيحات «لأجلك» تُحسب على جهازك","d.l3":"صفِّ حسب النوع والسنة والموسم والحالة والصيغة والتقييم","d.l4":"إعدادات تصفية محفوظة، واختيار عشوائي، وإخفاء ما هو في مكتبتك",
+    "w.title":"شاهد","w.body":"مشغّل فيديو كامل بالأدوات التي تتوقعها، وتلك التي ستحتاجها لاحقًا.",
+    "w.l1":"تشغيل HLS وDASH وMP4","w.l2":"ترجمات VTT وSRT خارجية مع خيارات للتنسيق","w.l3":"تبديل الجودة وتخطي المقدمة","w.l4":"صورة داخل صورة وقفل الاتجاه","w.more":"استعرض المشغّل",
+    "r.title":"اقرأ","r.body":"قارئ للمانجا والمانهوا والمانهوا الكورية مصمم للجلسات الطويلة، متصلًا أو دون اتصال.",
+    "r.l1":"وضع الصفحة الواحدة والصفحتين والشريط الطويل","r.l2":"اتجاه من اليمين لليسار ومن اليسار لليمين وعمودي","r.l3":"أوضاع الملاءمة والتكبير بالنقر المزدوج ومناطق اللمس","r.l4":"خلفيات للقارئ من الأسود الصافي إلى السيبيا الدافئة","r.l5":"تحميل الفصول للقراءة دون اتصال",
+    "t.title":"تابع","t.body":"تضم مكتبتك كل ما تشاهده وتقرؤه في قوائم تتحكم بها. سجّل الدخول إلى AniList أو MyAnimeList وسيزامن مارو الحالة والتقدم والتقييمات في الاتجاهين.",
+    "t.l1":"تصنيفات وترتيب مخصص، من آخر تحديث إلى أكثر تقدمًا","t.l2":"إحصاءات المكتبة: ساعات المشاهدة والفصول المقروءة","t.l3":"التحكم بالتعارض: اسألني كل مرة، أو فضّل الموقع، أو فضّل الجهاز","t.l4":"تصدير نسخة JSON احتياطية واستعادتها",
+    "p.kicker":"المشغّل","p.title":"مبني على ExoPlayer.","p.lead":"يشغّل مارو ما تقدمه مصادرك، مع إعدادات للتفاصيل التي تحدد إن كانت الحلقة مريحة.",
+    "p.s1t":"الصيغ","p.s1":"HLS وDASH وMP4 مع ترويسات مخصصة لكل بث، وتشغيل HLS دون اتصال للحلقات المحمّلة.",
+    "p.s2t":"الترجمة","p.s2":"اختر ملفات VTT أو SRT خارجية وعدّل نمط الحواف.",
+    "p.s3t":"المصادر","p.s3":"بدّل الجودة، ودع مارو يجدّد رابط البث بهدوء عند انتهاء صلاحيته.",
+    "p.s4t":"التحكم","p.s4":"تخطي المقدمة، صورة داخل صورة، شريط المشغّل المصغّر، قفل الاتجاه وإيماءات قابلة للضبط.",
+    "p.s5t":"التفضيلات","p.s5":"إعدادات التخزين المؤقت (زمن استجابة منخفض، متوازن، كبير) ووضع الأجواء بخلفية موفّرة للطاقة أو كاملة.",
+    "pl.kicker":"الإضافات","pl.title":"مصادرك. اختيارك.","pl.lead":"لا يحتوي مارو على أي مصادر محتوى مدمجة. أنت تضيف الإضافات التي تريدها من مستودعات تثق بها. يبقى التطبيق خفيفًا ويبقى الخيار لك.",
+    "pl.a1":"أضف مستودعًا","pl.a1d":"المستودع قائمة إضافات يمكن لأي شخص استضافتها.",
+    "pl.a2":"راجع الإضافة","pl.a2d":"اطّلع على صلاحياتها بلغة واضحة قبل التثبيت.",
+    "pl.a3":"ثبّتها","pl.a3d":"حدّثها أو احذفها متى شئت.",
+    "pl.a4":"اختر مصدرًا","pl.a4d":"اختيار تلقائي، أو حدد مصدرًا لكل عمل.",
+    "pl.a5":"شاهد أو اقرأ","pl.a5d":"يتولى المشغّل والقارئ الباقي.",
+    "pl.how":"كيف تعمل الإضافات","pl.qjs":"الإضافات برامج جافاسكربت صغيرة. يشغّلها مارو عبر QuickJS، وهو محرك جافاسكربت خفيف، داخل بيئة معزولة بحدود للمعالج والذاكرة والوقت.",
+    "pl.p1":"صلاحيات صريحة للشبكة والتخزين والإعدادات والتشفير","pl.p2":"قوائم مضيفين مسموحة وفرض HTTPS","pl.p3":"مستودعات موثّقة بتواقيع Ed25519","pl.p4":"الإضافات المحلية المستقلة تحمل شارة «غير موثّق»",
+    "pl.note":"أنت مسؤول عن الإضافات التي تثبّتها. مارو لا يستضيف أي محتوى ولا يوفّره.",
+    "repos.eyebrow":"المستودع الرسمي","repos.official.meta":"6 إضافات · أنمي ومانجا وتورنت · بالعربية والإنجليزية","repos.add":"أضف إلى مارو",
+    "repos.hint":"تحتاج إلى تثبيت مارو على هاتفك أولًا.","repos.hint.link":"حمّله من هنا.","repos.loading":"جارٍ تحميل الإضافات…","repos.error":"تعذّر تحميل قائمة الإضافات حاليًا.",
+    "repos.avail":"يعتمد توفر كل مصدر على موقعه ولا يمكن ضمانه.",
+    "s.kicker":"التخصيص","s.title":"اجعله يناسب طريقة استخدامك.","s.lead":"الإعدادات مجمّعة وقابلة للبحث، فيسهل الوصول إلى أي تغيير.",
+    "s.a":"المظهر","s.ad":"واجهة زجاجية أو عادية، أسود AMOLED، وخيارات التمويه والشبكة.",
+    "s.b":"المشغّل","s.bd":"تخطي المقدمة والخاتمة، الترجمة، الإيماءات والمفكّك.",
+    "s.c":"القارئ","s.cd":"الأوضاع والإيماءات والراحة وألوان الخلفية.",
+    "s.d":"التحميلات","s.dd":"سياسة الشبكة، موقع التخزين، حدود الطابور، واي فاي فقط، وحذف المشاهَد تلقائيًا.",
+    "s.e":"الخصوصية","s.ed":"وضع التخفّي، قفل بالبصمة، DNS عبر HTTPS، البروكسي والنسخ الاحتياطي.",
+    "g.kicker":"لقطات الشاشة","g.title":"نظرة أقرب.","g.lead":"انقر على لقطة لتكبيرها. استخدم مفاتيح الأسهم للتنقل بينها.",
+    "gallery.explore":"استكشاف","gallery.details":"تفاصيل العمل","gallery.player":"المشغّل","gallery.anime":"كتالوج الأنمي","gallery.manga":"كتالوج المانجا","gallery.library":"المكتبة","gallery.settings":"الإعدادات",
+    "alt.explore":"شاشة الاستكشاف مع عمل مميز وقائمة المتابعة","alt.details":"تفاصيل العمل مع زري المشاهدة والتتبع","alt.anime":"كتالوج الأنمي مع المرشحات وشبكة الملصقات","alt.manga":"كتالوج المانجا مع المرشحات وشبكة الملصقات","alt.player":"مشغّل الفيديو مع قائمة المقاطع أسفله","alt.library":"المكتبة مع قوائم المشاهدة والقراءة والإحصاءات","alt.settings":"فئات الإعدادات",
+    "prev":"السابق","next":"التالي","close":"إغلاق",
+    "q.kicker":"الأسئلة الشائعة","q.title":"أسئلتك، بإجابات واضحة.",
+    "q1":"ما هو مارو؟","a1":"تطبيق أندرويد لاكتشاف الأنمي والمانجا والمانهوا ومشاهدتها وقراءتها وتتبعها.",
+    "q2":"ما إصدارات أندرويد المدعومة؟","a2":"أندرويد 8.0 (API 26) وما بعده.",
+    "q3":"هل مارو مجاني؟","a3":"ملف APK على صفحة الإصدارات في GitHub مجاني للتحميل.",
+    "q4":"هل يتضمن مارو مصادر محتوى؟","a4":"لا. يأتي مارو دون أي مصادر مدمجة. المصادر تأتي من إضافات تثبّتها أو مستودعات تضيفها.",
+    "q5":"كيف تعمل الإضافات؟","a5":"الإضافات برامج جافاسكربت تعمل في بيئة QuickJS معزولة. تراجع صلاحياتها قبل التثبيت، ويمكنك تحديثها أو حذفها في أي وقت.",
+    "q6":"هل يمكنني المزامنة مع AniList وMyAnimeList؟","a6":"نعم. سجّل الدخول إلى أي منهما لمزامنة الحالة وتقدم الحلقات والفصول والتقييمات. وإذا اختلف الموقع عن جهازك، تختار أن يسألك التطبيق، أو تفضّل الموقع، أو تفضّل بيانات الجهاز.",
+    "q7":"هل يمكنني القراءة دون اتصال؟","a7":"نعم. يمكن تحميل فصول المانجا صفحةً صفحة، وتحميل حلقات الأنمي للتشغيل دون اتصال.",
+    "q8":"من أين أحصل على التحديثات؟","a8":"النسخ الرسمية وملفات التحقق على صفحة الإصدارات في GitHub. يمكنك أيضًا إضافة المستودع إلى Obtainium، أو استخدام الإعدادات ثم متقدم ثم التحقق من التحديثات داخل مارو.",
+    "q9":"أين أبلغ عن خطأ؟","a9":"افتح بلاغًا على GitHub. أما المشكلات الأمنية فأبلغ عنها بشكل خاص عبر GitHub Security Advisories.",
+    "final.title":"اجعل تجربة الأنمي والمانجا تجربتك.","final.cta":"حمّل لأندرويد",
+    "foot.about":"تطبيق أندرويد للأنمي والمانجا، بمصادر تختارها أنت.","foot.product":"المنتج","foot.res":"المراجع","foot.docs":"التوثيق","foot.log":"سجل التغييرات","foot.com":"المجتمع","foot.issues":"البلاغات","foot.legal":"قانوني","foot.disc":"إخلاء المسؤولية","foot.sec":"سياسة الأمان",
+    "footer.note":"مارو لا يستضيف أي محتوى ولا يوفّره. أغلفة الأنمي والمانجا ملك لأصحابها.",
+    "_title":"مارو: الأنمي والمانجا لأندرويد",
+    "_desc":"مارو تطبيق أندرويد لاكتشاف الأنمي والمانجا ومشاهدتها وقراءتها وتتبعها. أضف مصادرك عبر الإضافات وزامن مع AniList وMyAnimeList.",
+    "badge.anime":"أنمي","badge.manga":"مانجا","badge.torrent":"تورنت","badge.unverified":"غير موثّق"
   };
-
-  let lang=localStorage.getItem('maru-lang')||'en';
-  const t=k=>(I18N[lang]&&I18N[lang][k])||I18N.en[k]||k;
+  // capture English from the markup once
+  const EN={};
+  $$('[data-i18n]').forEach(el=>{EN[el.dataset.i18n]=el.textContent});
+  $$('[data-i18n-alt]').forEach(el=>{EN[el.dataset.i18nAlt]=el.getAttribute('alt')});
+  Object.assign(EN,{"prev":"Previous","next":"Next","close":"Close","_title":document.title,"_desc":$('meta[name=description]').content,
+    "badge.anime":"anime","badge.manga":"manga","badge.torrent":"torrent","repos.error":"Could not load the plugin list right now."});
+  let lang='en';try{lang=localStorage.getItem('maru-lang')==='ar'?'ar':'en'}catch(e){}
+  const t=k=>((lang==='ar'?AR:EN)[k])||EN[k]||k;
 
   function applyLang(){
-    document.documentElement.lang=lang;
-    document.documentElement.dir=lang==='ar'?'rtl':'ltr';
-    document.querySelectorAll('[data-i18n]').forEach(el=>{el.textContent=t(el.dataset.i18n)});
-    document.querySelectorAll('[data-i18n-html]').forEach(el=>{el.innerHTML=t(el.dataset.i18nHtml)});
-    document.querySelectorAll('[data-i18n-alt]').forEach(el=>{el.setAttribute('alt',t(el.dataset.i18nAlt))});
-    const btn=document.getElementById('lang-toggle');
-    btn.textContent=lang==='ar'?'EN':'عربي';
-    document.title=lang==='ar'?'مارو: الأنمي والمانجا في تطبيق واحد أنيق':'Maru: anime and manga, one glass app';
-    renderRepoPlugins();
+    const h=document.documentElement;
+    h.lang=lang;h.dir=lang==='ar'?'rtl':'ltr';
+    $$('[data-i18n]').forEach(el=>{el.textContent=t(el.dataset.i18n)});
+    $$('[data-i18n-alt]').forEach(el=>el.setAttribute('alt',t(el.dataset.i18nAlt)));
+    $$('[data-i18n-aria]').forEach(el=>el.setAttribute('aria-label',t(el.dataset.i18nAria)));
+    $$('.slide-btn').forEach(b=>b.setAttribute('aria-label',(lang==='ar'?'تكبير: ':'Enlarge: ')+t(b.dataset.cap)));
+    $('#lang-toggle').textContent=lang==='ar'?'EN':'عربي';
+    $('#lang-toggle').setAttribute('aria-label',lang==='ar'?'Switch to English':'التبديل إلى العربية');
+    $('#menu-btn').setAttribute('aria-label',lang==='ar'?'القائمة':'Menu');
+    document.title=t('_title');$('meta[name=description]').content=t('_desc');
+    renderRelease();renderRepoPlugins();
+    h.classList.remove('pending');
   }
-  document.getElementById('lang-toggle').addEventListener('click',()=>{
+  $('#lang-toggle').addEventListener('click',()=>{
     lang=lang==='ar'?'en':'ar';
-    localStorage.setItem('maru-lang',lang);
+    try{localStorage.setItem('maru-lang',lang)}catch(e){}
     applyLang();
   });
 
-  /* ---------- plugin repos ---------- */
-  const REPO_URL='https://torch121.github.io/maru-site/repos/official/index.json';
-  let repoData=null;
-
-  async function loadRepo(){
-    if(repoData)return repoData;
-    try{
-      const r=await fetch(REPO_URL,{cache:'no-store'});
-      if(!r.ok)throw 0;
-      repoData=await r.json();
-    }catch(e){repoData=null}
-    return repoData;
+  /* ---------- latest release (falls back to nothing if the API is unreachable) ---------- */
+  let release=null;
+  fetch('https://api.github.com/repos/Torch121/Maru-releases/releases/latest').then(r=>r.ok?r.json():null).then(j=>{if(j&&j.tag_name){release=j;renderRelease()}}).catch(()=>{});
+  function renderRelease(){
+    $$('.release-meta').forEach(el=>{el.textContent=release?(lang==='ar'?'الإصدار ':'Latest ')+release.tag_name:''});
   }
 
+  /* ---------- plugin repo ---------- */
+  const REPO_URL='https://torch121.github.io/maru-site/repos/official/index.json';
+  let repoData=null;
+  async function loadRepo(){
+    if(repoData)return repoData;
+    try{const r=await fetch(REPO_URL,{cache:'no-store'});if(!r.ok)throw 0;repoData=await r.json()}catch(e){repoData=null}
+    return repoData;
+  }
   async function renderRepoPlugins(){
-    const list=document.getElementById('repo-plugins-list');
-    if(!list)return;
+    const list=$('#repo-plugins-list');if(!list)return;
     const data=await loadRepo();
-    if(!data||!Array.isArray(data.plugins)){
-      list.innerHTML='';
-      const li=document.createElement('li');li.className='repo-plugin loading';li.textContent=t('repos.error');
-      list.appendChild(li);return;
-    }
     list.innerHTML='';
+    if(!data||!Array.isArray(data.plugins)){
+      const li=document.createElement('li');li.className='repo-plugin loading';li.textContent=t('repos.error');list.appendChild(li);return;
+    }
     data.plugins.forEach(p=>{
       const li=document.createElement('li');li.className='repo-plugin';
       const top=document.createElement('div');top.className='rp-top';
@@ -126,52 +126,80 @@
       if(p.lang)mk(p.lang.toUpperCase());
       if(p.versionName)mk('v'+p.versionName);
       top.appendChild(badges);
-      const desc=document.createElement('p');desc.className='rp-desc';desc.textContent=p.description||'';
-      li.appendChild(top);li.appendChild(desc);
-      list.appendChild(li);
+      const desc=document.createElement('p');desc.className='rp-desc';desc.dir='ltr';desc.textContent=p.description||'';
+      if(lang==='ar')desc.style.textAlign='right';
+      li.appendChild(top);li.appendChild(desc);list.appendChild(li);
     });
   }
-
   // deep link into Maru: maru://repo/add?url=<index.json>
-  document.querySelectorAll('.repo-add').forEach(btn=>{
+  $$('.repo-add').forEach(btn=>{
     btn.addEventListener('click',()=>{
-      const url=btn.dataset.repoUrl;
-      const deep='maru://repo/add?url='+encodeURIComponent(url);
-      const hint=document.getElementById('maru-hint');
-      hint.classList.remove('show');
+      const deep='maru://repo/add?url='+encodeURIComponent(btn.dataset.repoUrl);
+      const hint=$('#maru-hint');hint.classList.remove('show');
       const start=Date.now();
       window.location.href=deep;
-      setTimeout(()=>{
-        if(!document.hidden&&Date.now()-start<4000)hint.classList.add('show');
-      },1800);
+      setTimeout(()=>{if(!document.hidden&&Date.now()-start<4000)hint.classList.add('show')},1800);
     });
   });
 
-  /* ---------- existing motion ---------- */
-  const io=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting){e.target.classList.add('in');io.unobserve(e.target)}}),{threshold:.15});
-  document.querySelectorAll('.reveal').forEach(el=>io.observe(el));
-  requestAnimationFrame(()=>document.querySelectorAll('.hero .reveal').forEach(el=>el.classList.add('in')));
-
-  // scroll-linked phone swap
-  const steps=[...document.querySelectorAll('.step')],shots=[...document.querySelectorAll('.shot')];
+  /* ---------- nav ---------- */
+  const nav=$('#nav'),btn=$('#menu-btn');
+  const onScroll=()=>nav.classList.toggle('scrolled',scrollY>8);
+  addEventListener('scroll',onScroll,{passive:true});onScroll();
+  const setMenu=o=>{nav.classList.toggle('open',o);btn.setAttribute('aria-expanded',o)};
+  btn.addEventListener('click',()=>setMenu(!nav.classList.contains('open')));
+  $$('#menu a').forEach(a=>a.addEventListener('click',()=>setMenu(false)));
+  addEventListener('keydown',e=>{if(e.key==='Escape')setMenu(false)});
+  const secs=['features','player','plugins','gallery','faq'].map(id=>document.getElementById(id));
+  const links=$$('#menu a');
   const so=new IntersectionObserver(es=>es.forEach(e=>{
-    if(e.isIntersecting){
-      const i=+e.target.dataset.i;
-      steps.forEach(s=>s.classList.toggle('on',s===e.target));
-      shots.forEach(s=>s.classList.toggle('on',+s.dataset.i===i));
-    }
-  }),{rootMargin:'-45% 0px -45% 0px'});
-  steps.forEach(s=>so.observe(s));
+    if(e.isIntersecting)links.forEach(a=>a.classList.toggle('active',a.getAttribute('href')==='#'+e.target.id));
+  }),{rootMargin:'-40% 0px -55% 0px'});
+  secs.forEach(s=>s&&so.observe(s));
 
-  // gentle parallax
-  if(!reduce){
-    const ps=[...document.querySelectorAll('.parallax')];let y=0,tick=false;
-    addEventListener('scroll',()=>{y=scrollY;if(!tick){tick=true;requestAnimationFrame(()=>{ps.forEach(p=>{p.style.translate=`0 ${-y*(+p.dataset.speed)*3}px`});tick=false})}},{passive:true});
-    // pointer tilt on hero main phone
-    const main=document.querySelector('.p-main'),hp=document.querySelector('.hero-phones');
-    hp.addEventListener('pointermove',e=>{const r=hp.getBoundingClientRect(),x=(e.clientX-r.left)/r.width-.5,yy=(e.clientY-r.top)/r.height-.5;main.style.transform=`perspective(900px) rotateY(${x*10}deg) rotateX(${-yy*8}deg)`});
-    hp.addEventListener('pointerleave',()=>main.style.transform='');
-    main.style.transition='transform .4s cubic-bezier(.2,.8,.2,1)';
+  /* ---------- gallery + lightbox ---------- */
+  const rail=$('#rail'),slides=$$('.slide');
+  const step=()=>(slides[0].getBoundingClientRect().width+24)*(lang==='ar'?-1:1);
+  $('#gal-next').addEventListener('click',()=>rail.scrollBy({left:step(),behavior:reduce?'auto':'smooth'}));
+  $('#gal-prev').addEventListener('click',()=>rail.scrollBy({left:-step(),behavior:reduce?'auto':'smooth'}));
+  rail.addEventListener('keydown',e=>{
+    const d=e.key==='ArrowRight'?1:e.key==='ArrowLeft'?-1:0;if(!d)return;
+    e.preventDefault();rail.scrollBy({left:d*(slides[0].getBoundingClientRect().width+24),behavior:reduce?'auto':'smooth'});
+  });
+  const lb=$('#lightbox'),lbImg=$('#lb-img'),lbCap=$('#lb-cap');let cur=0,opener=null;
+  const imgs=slides.map(s=>$('img',s));
+  function show(i){
+    cur=(i+slides.length)%slides.length;
+    const im=imgs[cur];
+    lbImg.src=im.currentSrc.includes('-360')?im.src.replace('-360',''):im.currentSrc||im.src.replace('-360','');
+    lbImg.alt=im.alt;lbCap.textContent=$('figcaption',slides[cur]).textContent;
+  }
+  slides.forEach((s,i)=>$('.slide-btn',s).addEventListener('click',e=>{opener=e.currentTarget;show(i);lb.showModal()}));
+  $('#lb-close').addEventListener('click',()=>lb.close());
+  $('#lb-prev').addEventListener('click',()=>show(cur+(lang==='ar'?1:-1)));
+  $('#lb-next').addEventListener('click',()=>show(cur+(lang==='ar'?-1:1)));
+  lb.addEventListener('click',e=>{if(e.target===lb)lb.close()});
+  lb.addEventListener('close',()=>{if(opener)opener.focus();rail.scrollTo({left:slides[cur].offsetLeft-rail.offsetLeft-parseFloat(getComputedStyle(rail).paddingInlineStart||0),behavior:'auto'})});
+  lb.addEventListener('keydown',e=>{
+    const rtl=lang==='ar';
+    if(e.key==='ArrowRight')show(cur+(rtl?-1:1));
+    if(e.key==='ArrowLeft')show(cur+(rtl?1:-1));
+  });
+  let sx=null;
+  lb.addEventListener('touchstart',e=>{sx=e.touches[0].clientX},{passive:true});
+  lb.addEventListener('touchend',e=>{
+    if(sx===null)return;const dx=e.changedTouches[0].clientX-sx;sx=null;
+    if(Math.abs(dx)>50)show(cur+((dx<0)!==(lang==='ar')?1:-1));
+  });
+
+  /* ---------- entrance (subtle, off for reduced motion) ---------- */
+  if(!reduce&&'IntersectionObserver' in window){
+    document.documentElement.classList.add('js');
+    const io=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting){e.target.classList.add('in');io.unobserve(e.target)}}),{threshold:.12});
+    $$('.section .sec-head,.feature,.steps-list,.plugin-grid>.panel,.specs,.faq').forEach(el=>{
+      if(el.getBoundingClientRect().top<innerHeight)return;
+      el.classList.add('reveal');io.observe(el);
+    });
   }
 
   applyLang();

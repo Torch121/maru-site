@@ -3,193 +3,304 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
-<title>Maru: anime and manga, one glass app</title>
-<meta name="description" content="Maru is a Kotlin Android app for watching anime and reading manga. Bring your own sources, track on AniList and MyAnimeList.">
-<meta name="theme-color" content="#09090b">
-<link rel="preload" href="bricolage.woff2" as="font" type="font/woff2" crossorigin>
-<link rel="preload" href="notosans.woff2" as="font" type="font/woff2" crossorigin>
+<script>try{if(localStorage.getItem('maru-lang')==='ar'){var h=document.documentElement;h.lang='ar';h.dir='rtl';h.className='pending'}}catch(e){}</script>
+<title>Maru: anime and manga for Android</title>
+<meta name="description" content="Maru is an Android app to discover, watch, read and track anime and manga. Bring your own sources through plugins and sync with AniList and MyAnimeList.">
+<link rel="canonical" href="https://torch121.github.io/maru-site/">
+<meta name="theme-color" content="#0b0b0f">
+<meta name="color-scheme" content="dark">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="Maru">
+<meta property="og:title" content="Maru: your anime and manga, one place">
+<meta property="og:description" content="Discover, watch, read and track anime and manga on Android. Your sources, your choice.">
+<meta property="og:url" content="https://torch121.github.io/maru-site/">
+<meta property="og:image" content="https://torch121.github.io/maru-site/og-image.jpg">
+<meta property="og:image:width" content="1200"><meta property="og:image:height" content="630">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="icon" type="image/png" sizes="64x64" href="favicon-64.png">
+<link rel="apple-touch-icon" href="logo-192.png">
+<link rel="preload" href="inter.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Alexandria:wght@400;600;700;800&family=Noto+Sans+Arabic:wght@400;600;700&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Alexandria:wght@500;600&family=Noto+Sans+Arabic:wght@400;500;600&display=swap" rel="stylesheet">
 <link rel="stylesheet" href="style.css">
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"SoftwareApplication","name":"Maru","operatingSystem":"Android 8.0+","applicationCategory":"MultimediaApplication","url":"https://torch121.github.io/maru-site/","downloadUrl":"https://github.com/Torch121/Maru-releases/releases"}</script>
 </head>
 <body>
-<div class="bg" aria-hidden="true"><i class="blob b1"></i><i class="blob b2"></i><i class="blob b3"></i></div>
-
-<header class="nav">
-  <a class="pill brand" href="#top"><span class="ring"></span><b>Maru</b></a>
-  <nav class="pill links">
-    <a href="#features" data-i18n="nav.features">Features</a>
-    <a href="#plugins" data-i18n="nav.plugins">Plugins</a>
-    <a href="#repos" data-i18n="nav.repos">Repos</a>
-    <a href="#gallery" data-i18n="nav.screens">Screens</a>
-    <button class="lang-toggle" id="lang-toggle" type="button" aria-label="Switch language">عربي</button>
-    <a class="btn btn-solid sm" href="https://github.com/Torch121/Maru-releases/releases" rel="noopener" data-i18n="nav.download">Download</a>
-  </nav>
-</header>
-
-<main id="top">
-<section class="hero">
-  <div class="hero-copy">
-    <p class="eyebrow reveal"><span class="dot"></span><span data-i18n="hero.eyebrow">Android · Pure Kotlin</span></p>
-    <h1 class="reveal d1" data-i18n-html="hero.title">Watch.<br>Read.<br><span class="soft">Keep track.</span></h1>
-    <p class="lead reveal d2" data-i18n="hero.lead">Maru is one calm app for anime and manga. A glass interface, a proper player, a proper reader, and your lists synced to AniList and MyAnimeList.</p>
-    <div class="cta reveal d3">
-      <a class="btn btn-solid" href="https://github.com/Torch121/Maru-releases/releases" rel="noopener" data-i18n="hero.get">Get Maru</a>
-      <a class="btn btn-glass" href="#features" data-i18n="hero.how">See how it works</a>
+<a class="skip" href="#main" data-i18n="skip">Skip to content</a>
+<header class="nav" id="nav">
+  <div class="wrap nav-in">
+    <a class="brand" href="#top" aria-label="Maru"><img src="logo-192.png" width="28" height="28" alt=""><span>Maru</span></a>
+    <nav class="links" id="menu" aria-label="Main">
+      <a href="#features" data-i18n="nav.features">Features</a>
+      <a href="#player" data-i18n="nav.player">Player</a>
+      <a href="#plugins" data-i18n="nav.plugins">Plugins</a>
+      <a href="#gallery" data-i18n="nav.screens">Screenshots</a>
+      <a href="#faq" data-i18n="nav.faq">FAQ</a>
+    </nav>
+    <div class="nav-end">
+      <button class="lang-toggle" id="lang-toggle" type="button" aria-label="Switch language">عربي</button>
+      <a class="btn btn-primary btn-sm nav-dl" href="https://github.com/Torch121/Maru-releases/releases" rel="noopener" data-i18n="nav.download">Download</a>
+      <button class="menu-btn" id="menu-btn" type="button" aria-expanded="false" aria-controls="menu" aria-label="Menu"><span></span><span></span></button>
     </div>
   </div>
-  <div class="hero-phones" aria-hidden="false">
-    <div class="phone p-left parallax" data-speed="0.06"><img src="library.jpg" alt="Maru library screen" data-i18n-alt="alt.library" loading="eager"></div>
-    <div class="phone p-main parallax" data-speed="-0.03"><img src="explore.jpg" alt="Maru Explore screen with featured One Piece card" data-i18n-alt="alt.explore" loading="eager"></div>
-    <div class="phone p-right parallax" data-speed="0.09"><img src="anime.jpg" alt="Maru anime catalog" data-i18n-alt="alt.anime" loading="eager"></div>
+</header>
+
+<main id="main">
+<section class="hero" id="top">
+  <div class="wrap hero-grid">
+    <div class="hero-copy">
+      <h1 data-i18n="hero.title">Your anime and manga. One place.</h1>
+      <p class="lead" data-i18n="hero.lead">Discover, watch, read, and track your progress in one Android app designed around you.</p>
+      <div class="cta">
+        <a class="btn btn-primary" href="https://github.com/Torch121/Maru-releases/releases" rel="noopener"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3v12m0 0 4.5-4.5M12 15 7.5 10.5M5 20h14" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg><span data-i18n="hero.get">Download for Android</span></a>
+        <a class="btn btn-ghost" href="https://github.com/Torch121/Maru-releases" rel="noopener"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M12 2a10 10 0 0 0-3.16 19.49c.5.09.68-.22.68-.48v-1.7c-2.78.6-3.37-1.34-3.37-1.34-.45-1.16-1.11-1.47-1.11-1.47-.91-.62.07-.61.07-.61 1 .07 1.53 1.03 1.53 1.03.9 1.52 2.35 1.08 2.92.83.09-.65.35-1.08.63-1.33-2.22-.25-4.55-1.11-4.55-4.94 0-1.09.39-1.98 1.03-2.68-.1-.25-.45-1.27.1-2.64 0 0 .84-.27 2.75 1.02a9.5 9.5 0 0 1 5 0c1.91-1.29 2.75-1.02 2.75-1.02.55 1.37.2 2.39.1 2.64.64.7 1.03 1.59 1.03 2.68 0 3.84-2.34 4.69-4.57 4.94.36.31.68.92.68 1.85v2.74c0 .27.18.58.69.48A10 10 0 0 0 12 2Z"/></svg><span data-i18n="hero.src">View on GitHub</span></a>
+      </div>
+      <p class="meta"><span class="release-meta"></span><span data-i18n="hero.req">Android 8.0 or newer</span></p>
+    </div>
+    <div class="hero-shots">
+      <div class="device h-left"><img class="" src="library-360.webp" srcset="library-360.webp 360w, library.webp 591w" sizes="(max-width:700px) 40vw, 240px" width="591" height="1280" alt="Library with watching and reading lists and statistics" data-i18n-alt="alt.library" loading="lazy" decoding="async"></div>
+      <div class="device h-main"><img class="" src="explore-360.webp" srcset="explore-360.webp 360w, explore.webp 591w" sizes="(max-width:700px) 56vw, 300px" width="591" height="1280" alt="Explore screen with a featured title and the continue list" data-i18n-alt="alt.explore" fetchpriority="high"></div>
+      <div class="device h-right"><img class="" src="anime-360.webp" srcset="anime-360.webp 360w, anime.webp 591w" sizes="(max-width:700px) 40vw, 240px" width="591" height="1280" alt="Anime catalog with filters and a poster grid" data-i18n-alt="alt.anime" loading="lazy" decoding="async"></div>
+    </div>
   </div>
 </section>
 
-<section class="ticker" aria-label="Highlights">
-  <div class="track">
-    <span>ExoPlayer</span><span data-i18n="ticker.hls">HLS streams</span><span data-i18n="ticker.plugins">QuickJS plugins</span><span>AniList</span><span>MyAnimeList</span><span data-i18n="ticker.reader">Manga reader</span><span data-i18n="ticker.offline">Offline downloads</span><span data-i18n="ticker.amoled">AMOLED theme</span>
-    <span>ExoPlayer</span><span data-i18n="ticker.hls">HLS streams</span><span data-i18n="ticker.plugins">QuickJS plugins</span><span>AniList</span><span>MyAnimeList</span><span data-i18n="ticker.reader">Manga reader</span><span data-i18n="ticker.offline">Offline downloads</span><span data-i18n="ticker.amoled">AMOLED theme</span>
+<section class="section" id="features">
+  <div class="wrap">
+    <header class="sec-head">
+      <p class="kicker" data-i18n="f.kicker">The app</p>
+      <h2 data-i18n="f.title">Four things, done properly.</h2>
+      <p data-i18n="f.lead">Maru is built around what you do every day: find something, watch it, read it, and keep your lists up to date.</p>
+    </header>
+
+    <article class="feature feat-discover">
+      <div class="feat-text">
+        <h3 data-i18n="d.title">Discover</h3>
+        <p data-i18n="d.body">Browse trending titles and this season's releases, get on-device recommendations, and filter the anime and manga catalogs the way you like.</p>
+        <ul class="ticks">
+          <li data-i18n="d.l1">Customizable Explore feed: reorder or hide rows</li>
+          <li data-i18n="d.l2">"For You" matching computed on your device</li>
+          <li data-i18n="d.l3">Filter by genre, year, season, status, format and score</li>
+          <li data-i18n="d.l4">Saved filter presets, random pick, hide titles already in your library</li>
+        </ul>
+      </div>
+      <div class="feat-media pair">
+        <div class="device "><img class="" src="explore-360.webp" srcset="explore-360.webp 360w, explore.webp 591w" sizes="(max-width:700px) 44vw, 260px" width="591" height="1280" alt="Explore screen with a featured title and the continue list" data-i18n-alt="alt.explore" loading="lazy" decoding="async"></div>
+        <div class="device offset"><img class="" src="anime-360.webp" srcset="anime-360.webp 360w, anime.webp 591w" sizes="(max-width:700px) 44vw, 260px" width="591" height="1280" alt="Anime catalog with filters and a poster grid" data-i18n-alt="alt.anime" loading="lazy" decoding="async"></div>
+      </div>
+    </article>
+
+    <div class="duo">
+      <article class="feature panel">
+        <h3 data-i18n="w.title">Watch</h3>
+        <p data-i18n="w.body">A full video player with the controls you expect and the ones you will end up needing.</p>
+        <ul class="ticks">
+          <li data-i18n="w.l1">HLS, DASH and MP4 playback</li>
+          <li data-i18n="w.l2">External VTT and SRT subtitles with style options</li>
+          <li data-i18n="w.l3">Quality switching and Skip Intro</li>
+          <li data-i18n="w.l4">Picture-in-Picture and orientation lock</li>
+        </ul>
+        <a class="textlink" href="#player" data-i18n="w.more">See the player</a>
+      </article>
+      <article class="feature panel">
+        <h3 data-i18n="r.title">Read</h3>
+        <p data-i18n="r.body">A manga, manhwa and manhua reader tuned for long sessions, online or offline.</p>
+        <ul class="ticks">
+          <li data-i18n="r.l1">Single page, double spread and long strip modes</li>
+          <li data-i18n="r.l2">Right to left, left to right and vertical directions</li>
+          <li data-i18n="r.l3">Fit modes, double-tap zoom and tap zones</li>
+          <li data-i18n="r.l4">Reader backgrounds from AMOLED black to warm sepia</li>
+          <li data-i18n="r.l5">Chapter downloads for offline reading</li>
+        </ul>
+      </article>
+    </div>
+
+    <article class="feature feat-track">
+      <div class="feat-media single"><div class="device "><img class="" src="library-360.webp" srcset="library-360.webp 360w, library.webp 591w" sizes="(max-width:700px) 62vw, 320px" width="591" height="1280" alt="Library with watching and reading lists and statistics" data-i18n-alt="alt.library" loading="lazy" decoding="async"></div></div>
+      <div class="feat-text">
+        <h3 data-i18n="t.title">Track</h3>
+        <p data-i18n="t.body">Your library holds everything you watch and read, sorted into lists you control. Sign in to AniList or MyAnimeList and Maru syncs status, progress and scores both ways.</p>
+        <ul class="ticks">
+          <li data-i18n="t.l1">Custom categories and sorting, from last updated to most progress</li>
+          <li data-i18n="t.l2">Library statistics for hours watched and chapters read</li>
+          <li data-i18n="t.l3">Conflict control: ask each time, prefer the tracker, or prefer local</li>
+          <li data-i18n="t.l4">JSON backup export and restore</li>
+        </ul>
+      </div>
+    </article>
   </div>
 </section>
 
-<section class="intro">
-  <h2 class="reveal" data-i18n="intro.title">An app that gets out of the way.</h2>
-  <p class="reveal d1" data-i18n="intro.body">Everything in Maru sits on soft glass surfaces over a dark canvas. Big touch targets, rounded shapes, one floating tab bar. The artwork does the talking.</p>
+<section class="section tone" id="player">
+  <div class="wrap split">
+    <div class="feat-media single"><div class="device "><img class="" src="player-360.webp" srcset="player-360.webp 360w, player.webp 591w" sizes="(max-width:700px) 70vw, 380px" width="591" height="1280" alt="Video player with the theme queue below" data-i18n-alt="alt.player" loading="lazy" decoding="async"></div></div>
+    <div>
+      <header class="sec-head left">
+        <p class="kicker" data-i18n="p.kicker">The player</p>
+        <h2 data-i18n="p.title">Built on ExoPlayer.</h2>
+        <p data-i18n="p.lead">Maru plays what your sources provide, with settings for the details that decide whether an episode feels right.</p>
+      </header>
+      <dl class="specs">
+        <div><dt data-i18n="p.s1t">Formats</dt><dd data-i18n="p.s1">HLS, DASH and MP4, with custom headers per stream. Offline HLS playback for downloaded episodes.</dd></div>
+        <div><dt data-i18n="p.s2t">Subtitles</dt><dd data-i18n="p.s2">Pick external VTT or SRT files and adjust the edge style.</dd></div>
+        <div><dt data-i18n="p.s3t">Sources</dt><dd data-i18n="p.s3">Switch quality, and let Maru refresh a stream URL quietly when it expires.</dd></div>
+        <div><dt data-i18n="p.s4t">Controls</dt><dd data-i18n="p.s4">Skip Intro, Picture-in-Picture, mini player bar, orientation lock and configurable gestures.</dd></div>
+        <div><dt data-i18n="p.s5t">Preferences</dt><dd data-i18n="p.s5">Buffer presets (Low Latency, Balanced, Large) and Ambient Mode with a low-power or full backdrop.</dd></div>
+      </dl>
+    </div>
+  </div>
 </section>
 
-<section id="features" class="showcase">
-  <div class="stage-wrap">
-    <div class="stage">
-      <div class="phone big">
-        <img class="shot on" data-i="0" src="explore.jpg" alt="Explore">
-        <img class="shot" data-i="1" src="details.jpg" alt="Title details" loading="lazy">
-        <img class="shot" data-i="2" src="anime.jpg" alt="Anime catalog" loading="lazy">
-        <img class="shot" data-i="3" src="manga.jpg" alt="Manga catalog" loading="lazy">
-        <img class="shot" data-i="4" src="player.jpg" alt="Player" loading="lazy">
-        <img class="shot" data-i="5" src="library.jpg" alt="Library" loading="lazy">
-        <img class="shot" data-i="6" src="settings.jpg" alt="Settings" loading="lazy">
+<section class="section" id="plugins">
+  <div class="wrap">
+    <header class="sec-head">
+      <p class="kicker" data-i18n="pl.kicker">Plugins</p>
+      <h2 data-i18n="pl.title">Your sources. Your choice.</h2>
+      <p data-i18n="pl.lead">Maru has no built-in content sources. You add the plugins you want, from repositories you trust. The app stays small and the choice stays yours.</p>
+    </header>
+    <ol class="steps-list">
+      <li><b data-i18n="pl.a1">Add a repository</b><span data-i18n="pl.a1d">A repo is a list of plugins that anyone can host.</span></li>
+      <li><b data-i18n="pl.a2">Review a plugin</b><span data-i18n="pl.a2d">See its permissions in plain language before installing.</span></li>
+      <li><b data-i18n="pl.a3">Install it</b><span data-i18n="pl.a3d">Update or remove it whenever you like.</span></li>
+      <li><b data-i18n="pl.a4">Pick a source</b><span data-i18n="pl.a4d">Auto select, or choose a source per series.</span></li>
+      <li><b data-i18n="pl.a5">Watch or read</b><span data-i18n="pl.a5d">The player and reader take it from there.</span></li>
+    </ol>
+    <div class="plugin-grid" id="repos">
+      <div class="panel">
+        <h3 data-i18n="pl.how">How plugins run</h3>
+        <p data-i18n="pl.qjs">Plugins are small JavaScript programs. Maru runs them in QuickJS, a lightweight JavaScript engine, inside an isolated sandbox with CPU, memory and time limits.</p>
+        <ul class="ticks">
+          <li data-i18n="pl.p1">Explicit permissions for network, storage, settings and crypto</li>
+          <li data-i18n="pl.p2">Host allowlists and HTTPS enforcement</li>
+          <li data-i18n="pl.p3">Repositories verified with Ed25519 signatures</li>
+          <li data-i18n="pl.p4">Standalone local plugins carry an UNVERIFIED badge</li>
+        </ul>
+        <p class="small" data-i18n="pl.note">You are responsible for the plugins you install. Maru does not host or provide content.</p>
+      </div>
+      <div class="panel repo-panel">
+        <p class="kicker" data-i18n="repos.eyebrow">Official repository</p>
+        <div class="repo-head">
+          <div>
+            <h3>Maru Official</h3>
+            <p class="small" data-i18n="repos.official.meta">6 plugins · anime, manga and torrents · Arabic and English</p>
+          </div>
+          <button class="btn btn-primary btn-sm repo-add" type="button" data-repo-url="https://torch121.github.io/maru-site/repos/official/index.json" data-i18n="repos.add">Add to Maru</button>
+        </div>
+        <code class="repo-url" dir="ltr">torch121.github.io/maru-site/repos/official/index.json</code>
+        <p class="repo-hint" id="maru-hint" role="status"><span data-i18n="repos.hint">This needs Maru installed on your phone.</span> <a href="https://github.com/Torch121/Maru-releases/releases" rel="noopener" data-i18n="repos.hint.link">Get it here first.</a></p>
+        <ul id="repo-plugins-list" class="repo-plugins"><li class="repo-plugin loading" data-i18n="repos.loading">Loading plugins…</li></ul>
+        <p class="small" data-i18n="repos.avail">Availability of each source depends on its website and is not guaranteed.</p>
       </div>
     </div>
   </div>
-  <div class="steps">
-    <article class="step on" data-i="0">
-      <p class="num" data-i18n="s1.num">01 · Explore</p>
-      <h3 data-i18n="s1.title">Start where you left off.</h3>
-      <p data-i18n="s1.body">A featured card, your continue list, and a one-tap +1 to mark the next episode or chapter. Anime and manga live side by side.</p>
-      <img class="inline" src="explore.jpg" alt="" loading="lazy">
-    </article>
-    <article class="step" data-i="1">
-      <p class="num" data-i18n="s2.num">02 · Details</p>
-      <h3 data-i18n="s2.title">Everything about a title, one tap from playing.</h3>
-      <p data-i18n="s2.body">Status, rating, next episode countdown, quick track and per-series settings. Pick a source or let Maru choose one for you.</p>
-      <img class="inline" src="details.jpg" alt="" loading="lazy">
-    </article>
-    <article class="step" data-i="2">
-      <p class="num" data-i18n="s3.num">03 · Anime</p>
-      <h3 data-i18n="s3.title">A catalog you can bend to your taste.</h3>
-      <p data-i18n="s3.body">Trending, seasonal and top rated. Filter by genre, hide what is already in your library, roll a random pick, and choose two, three or four columns.</p>
-      <img class="inline" src="anime.jpg" alt="" loading="lazy">
-    </article>
-    <article class="step" data-i="3">
-      <p class="num" data-i18n="s4.num">04 · Manga</p>
-      <h3 data-i18n="s4.title">Covers first, noise last.</h3>
-      <p data-i18n="s4.body">The same catalog tools for manga, with a reader built for long sessions and chapter downloads for when you are offline.</p>
-      <img class="inline" src="manga.jpg" alt="" loading="lazy">
-    </article>
-    <article class="step" data-i="4">
-      <p class="num" data-i18n="s5.num">05 · Player</p>
-      <h3 data-i18n="s5.title">A player that knows what you came for.</h3>
-      <p data-i18n="s5.body">ExoPlayer with HLS support. Browse a theme queue of openings and endings, shuffle, loop, go fullscreen and tune the stream.</p>
-      <img class="inline" src="player.jpg" alt="" loading="lazy">
-    </article>
-    <article class="step" data-i="5">
-      <p class="num" data-i18n="s6.num">06 · Library</p>
-      <h3 data-i18n="s6.title">Your lists, synced.</h3>
-      <p data-i18n="s6.body">Watching, plan to watch, completed, on hold, dropped. Hours watched, chapters read and streaks at a glance. Sync with AniList and MyAnimeList.</p>
-      <img class="inline" src="library.jpg" alt="" loading="lazy">
-    </article>
-    <article class="step" data-i="6">
-      <p class="num" data-i18n="s7.num">07 · Settings</p>
-      <h3 data-i18n="s7.title">Your app, your rules.</h3>
-      <p data-i18n="s7.body">Downloads, player gestures and subtitles, reader comfort, AMOLED and blur, app lock, backup, tracking and developer tools. Searchable, so nothing hides.</p>
-      <img class="inline" src="settings.jpg" alt="" loading="lazy">
-    </article>
-  </div>
 </section>
 
-<section id="plugins" class="plugins">
-  <div class="glass-card reveal">
-    <p class="eyebrow"><span class="dot g"></span><span data-i18n="plugins.eyebrow">Sources &amp; Plugins</span></p>
-    <h2 data-i18n="plugins.title">Maru ships empty. On purpose.</h2>
-    <p class="lead" data-i18n="plugins.body">There are no built-in content sources. You install the plugins you want, written for the QuickJS engine, and Maru runs them in a sandboxed runtime. The app stays small and the choice stays yours.</p>
-    <ul class="facts">
-      <li><b>QuickJS</b><span data-i18n="plugins.f1">Lightweight plugin runtime</span></li>
-      <li><b data-i18n="plugins.f2t">Your sources</b><span data-i18n="plugins.f2">Install, update, remove anytime</span></li>
-      <li><b data-i18n="plugins.f3t">Auto select</b><span data-i18n="plugins.f3">Or pick a source per series</span></li>
-    </ul>
-  </div>
-</section>
-
-<section id="repos" class="repos">
-  <div class="glass-card reveal">
-    <p class="eyebrow"><span class="dot g"></span><span data-i18n="repos.eyebrow">Plugin Repos</span></p>
-    <h2 data-i18n="repos.title">More plugins, one tap away.</h2>
-    <p class="lead" data-i18n="repos.body">A repo is a list of plugins anyone can maintain. Add one and Maru shows every plugin inside, ready to install. Tap a repo below and it opens straight in Maru, which asks for your permission before saving it.</p>
-    <div class="repo-list">
-      <article class="repo-card">
-        <div class="repo-info">
-          <h3>Maru Official</h3>
-          <p class="repo-meta" data-i18n="repos.official.meta">6 plugins · anime, manga &amp; torrents · Arabic &amp; English</p>
-          <code class="repo-url">torch121.github.io/maru-site/repos/official/index.json</code>
-        </div>
-        <button class="btn btn-solid repo-add" type="button" data-repo-url="https://torch121.github.io/maru-site/repos/official/index.json" data-i18n="repos.add">Add to Maru</button>
-      </article>
+<section class="section tone" id="personalize">
+  <div class="wrap split flip">
+    <div>
+      <header class="sec-head left">
+        <p class="kicker" data-i18n="s.kicker">Personalization</p>
+        <h2 data-i18n="s.title">Make it fit how you use it.</h2>
+        <p data-i18n="s.lead">Settings are grouped and searchable, so changes are quick to find.</p>
+      </header>
+      <dl class="specs">
+        <div><dt data-i18n="s.a">Appearance</dt><dd data-i18n="s.ad">Liquid Glass or standard style, AMOLED black, blur and grid options.</dd></div>
+        <div><dt data-i18n="s.b">Player</dt><dd data-i18n="s.bd">Skip intro and outro, subtitles, gestures and decoder.</dd></div>
+        <div><dt data-i18n="s.c">Reader</dt><dd data-i18n="s.cd">Modes, gestures, comfort and background colors.</dd></div>
+        <div><dt data-i18n="s.d">Downloads</dt><dd data-i18n="s.dd">Network policy, storage location, queue limits, Wi-Fi only and auto-delete watched.</dd></div>
+        <div><dt data-i18n="s.e">Privacy</dt><dd data-i18n="s.ed">Incognito mode, biometric app lock, DNS over HTTPS, proxy and backups.</dd></div>
+      </dl>
     </div>
-    <p class="repo-hint" id="maru-hint"><span data-i18n="repos.hint">This needs Maru installed on your phone.</span> <a href="https://github.com/Torch121/Maru-releases/releases" rel="noopener" data-i18n="repos.hint.link">Get it here first.</a></p>
-    <div class="repo-plugins">
-      <p class="num repo-plugins-title" data-i18n="repos.inside">Inside the official repo</p>
-      <ul id="repo-plugins-list"><li class="repo-plugin loading" data-i18n="repos.loading">Loading plugins…</li></ul>
+    <div class="feat-media pair">
+      <div class="device "><img class="" src="settings-360.webp" srcset="settings-360.webp 360w, settings.webp 591w" sizes="(max-width:700px) 44vw, 280px" width="591" height="1280" alt="Settings categories" data-i18n-alt="alt.settings" loading="lazy" decoding="async"></div>
+      <div class="device offset"><img class="" src="details-360.webp" srcset="details-360.webp 360w, details.webp 591w" sizes="(max-width:700px) 44vw, 280px" width="591" height="1280" alt="Title details with Watch and Track actions" data-i18n-alt="alt.details" loading="lazy" decoding="async"></div>
     </div>
   </div>
 </section>
 
-<section class="trackers">
-  <div class="split">
-    <div class="reveal">
-      <h2 data-i18n="trackers.title">Tracking that just works.</h2>
-      <p class="lead" data-i18n="trackers.body">Link AniList or MyAnimeList and Maru keeps progress, scores and statuses in step. Mark an episode and it is saved everywhere.</p>
+<section class="section" id="gallery">
+  <div class="wrap">
+    <header class="sec-head">
+      <p class="kicker" data-i18n="g.kicker">Screenshots</p>
+      <h2 data-i18n="g.title">A closer look.</h2>
+      <p data-i18n="g.lead">Tap or click a screenshot to enlarge it. Use the arrow keys to move between them.</p>
+    </header>
+    <div class="gal-tools">
+      <button class="icon-btn" id="gal-prev" type="button" aria-label="Previous" data-i18n-aria="prev"><svg viewBox="0 0 24 24" class="ic dir" aria-hidden="true"><path d="m15 5-7 7 7 7" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg></button>
+      <button class="icon-btn" id="gal-next" type="button" aria-label="Next" data-i18n-aria="next"><svg viewBox="0 0 24 24" class="ic dir" aria-hidden="true"><path d="m9 5 7 7-7 7" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg></button>
     </div>
-    <div class="chips reveal d1">
-      <span class="chip">AniList</span><span class="chip">MyAnimeList</span><span class="chip" data-i18n="trackers.c1">Sync now</span><span class="chip" data-i18n="trackers.c2">Conflict handling</span>
+    <div class="rail" id="rail" tabindex="0" role="group" aria-label="Screenshots">
+      <figure class="slide"><button type="button" class="slide-btn" data-idx="0" data-cap="gallery.explore" aria-label="Enlarge: Explore"><img class="" src="explore-360.webp" srcset="explore-360.webp 360w, explore.webp 591w" sizes="(max-width:700px) 70vw, 320px" width="591" height="1280" alt="Explore screen with a featured title and the continue list" data-i18n-alt="alt.explore" fetchpriority="high"></button><figcaption data-i18n="gallery.explore">Explore</figcaption></figure>
+      <figure class="slide"><button type="button" class="slide-btn" data-idx="1" data-cap="gallery.details" aria-label="Enlarge: Title details"><img class="" src="details-360.webp" srcset="details-360.webp 360w, details.webp 591w" sizes="(max-width:700px) 70vw, 320px" width="591" height="1280" alt="Title details with Watch and Track actions" data-i18n-alt="alt.details" fetchpriority="high"></button><figcaption data-i18n="gallery.details">Title details</figcaption></figure>
+      <figure class="slide"><button type="button" class="slide-btn" data-idx="2" data-cap="gallery.player" aria-label="Enlarge: Player"><img class="" src="player-360.webp" srcset="player-360.webp 360w, player.webp 591w" sizes="(max-width:700px) 70vw, 320px" width="591" height="1280" alt="Video player with the theme queue below" data-i18n-alt="alt.player" fetchpriority="high"></button><figcaption data-i18n="gallery.player">Player</figcaption></figure>
+      <figure class="slide"><button type="button" class="slide-btn" data-idx="3" data-cap="gallery.anime" aria-label="Enlarge: Anime catalog"><img class="" src="anime-360.webp" srcset="anime-360.webp 360w, anime.webp 591w" sizes="(max-width:700px) 70vw, 320px" width="591" height="1280" alt="Anime catalog with filters and a poster grid" data-i18n-alt="alt.anime" fetchpriority="high"></button><figcaption data-i18n="gallery.anime">Anime catalog</figcaption></figure>
+      <figure class="slide"><button type="button" class="slide-btn" data-idx="4" data-cap="gallery.manga" aria-label="Enlarge: Manga catalog"><img class="" src="manga-360.webp" srcset="manga-360.webp 360w, manga.webp 591w" sizes="(max-width:700px) 70vw, 320px" width="591" height="1280" alt="Manga catalog with filters and a poster grid" data-i18n-alt="alt.manga" fetchpriority="high"></button><figcaption data-i18n="gallery.manga">Manga catalog</figcaption></figure>
+      <figure class="slide"><button type="button" class="slide-btn" data-idx="5" data-cap="gallery.library" aria-label="Enlarge: Library"><img class="" src="library-360.webp" srcset="library-360.webp 360w, library.webp 591w" sizes="(max-width:700px) 70vw, 320px" width="591" height="1280" alt="Library with watching and reading lists and statistics" data-i18n-alt="alt.library" fetchpriority="high"></button><figcaption data-i18n="gallery.library">Library</figcaption></figure>
+      <figure class="slide"><button type="button" class="slide-btn" data-idx="6" data-cap="gallery.settings" aria-label="Enlarge: Settings"><img class="" src="settings-360.webp" srcset="settings-360.webp 360w, settings.webp 591w" sizes="(max-width:700px) 70vw, 320px" width="591" height="1280" alt="Settings categories" data-i18n-alt="alt.settings" fetchpriority="high"></button><figcaption data-i18n="gallery.settings">Settings</figcaption></figure>
     </div>
   </div>
 </section>
 
-<section id="gallery" class="gallery">
-  <h2 class="reveal" data-i18n="gallery.title">Every screen.</h2>
-  <div class="rail" tabindex="0" aria-label="Screenshot gallery">
-    <figure><div class="phone"><img src="explore.jpg" alt="Explore" loading="lazy"></div><figcaption data-i18n="gallery.explore">Explore</figcaption></figure>
-    <figure><div class="phone"><img src="details.jpg" alt="Details" loading="lazy"></div><figcaption data-i18n="gallery.details">Details</figcaption></figure>
-    <figure><div class="phone"><img src="player.jpg" alt="Player" loading="lazy"></div><figcaption data-i18n="gallery.player">Player</figcaption></figure>
-    <figure><div class="phone"><img src="anime.jpg" alt="Anime" loading="lazy"></div><figcaption data-i18n="gallery.anime">Anime</figcaption></figure>
-    <figure><div class="phone"><img src="manga.jpg" alt="Manga" loading="lazy"></div><figcaption data-i18n="gallery.manga">Manga</figcaption></figure>
-    <figure><div class="phone"><img src="library.jpg" alt="Library" loading="lazy"></div><figcaption data-i18n="gallery.library">Library</figcaption></figure>
-    <figure><div class="phone"><img src="settings.jpg" alt="Settings" loading="lazy"></div><figcaption data-i18n="gallery.settings">Settings</figcaption></figure>
+<section class="section tone" id="faq">
+  <div class="wrap narrow">
+    <header class="sec-head">
+      <p class="kicker" data-i18n="q.kicker">FAQ</p>
+      <h2 data-i18n="q.title">Questions, answered.</h2>
+    </header>
+    <div class="faq">
+      <details><summary data-i18n="q1">What is Maru?</summary><p data-i18n="a1">An Android app for discovering, watching, reading and tracking anime, manga, manhwa and manhua.</p></details>
+      <details><summary data-i18n="q2">Which Android versions are supported?</summary><p data-i18n="a2">Android 8.0 (API 26) and newer.</p></details>
+      <details><summary data-i18n="q3">Is Maru free?</summary><p data-i18n="a3">The APK on GitHub Releases is free to download.</p></details>
+      <details><summary data-i18n="q4">Does Maru include content sources?</summary><p data-i18n="a4">No. Maru ships with zero built-in sources. Sources come from plugins you install or repositories you add.</p></details>
+      <details><summary data-i18n="q5">How do plugins work?</summary><p data-i18n="a5">Plugins are JavaScript programs that run in a sandboxed QuickJS runtime. You review their permissions before installing, and you can update or remove them at any time.</p></details>
+      <details><summary data-i18n="q6">Can I sync AniList and MyAnimeList?</summary><p data-i18n="a6">Yes. Sign in to either one to sync status, episode and chapter progress, and scores. If the tracker and your device disagree, you choose whether to be asked, prefer the tracker, or prefer local data.</p></details>
+      <details><summary data-i18n="q7">Can I read offline?</summary><p data-i18n="a7">Yes. Manga chapters can be downloaded page by page, and anime episodes can be downloaded for offline playback.</p></details>
+      <details><summary data-i18n="q8">Where do I get updates?</summary><p data-i18n="a8">Official builds and checksums are on GitHub Releases. You can also add the repository to Obtainium, or use Settings, Advanced, Check for App Updates inside Maru.</p></details>
+      <details><summary data-i18n="q9">Where do I report a bug?</summary><p data-i18n="a9">Open an issue on GitHub. Report security problems privately through GitHub Security Advisories.</p></details>
+    </div>
   </div>
 </section>
 
-<section class="final">
-  <h2 class="reveal" data-i18n="final.title">Meet Maru.</h2>
-  <p class="lead reveal d1" data-i18n="final.body">Free to try. Updates arrive from the official releases page.</p>
-  <a class="btn btn-solid big reveal d2" href="https://github.com/Torch121/Maru-releases/releases" rel="noopener" data-i18n="final.cta">Download for Android</a>
+<section class="section final">
+  <div class="wrap">
+    <h2 data-i18n="final.title">Make your anime and manga experience yours.</h2>
+    <div class="cta center">
+      <a class="btn btn-primary" href="https://github.com/Torch121/Maru-releases/releases" rel="noopener"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3v12m0 0 4.5-4.5M12 15 7.5 10.5M5 20h14" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg><span data-i18n="final.cta">Download for Android</span></a>
+      <a class="btn btn-ghost" href="https://github.com/Torch121/Maru-releases" rel="noopener"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M12 2a10 10 0 0 0-3.16 19.49c.5.09.68-.22.68-.48v-1.7c-2.78.6-3.37-1.34-3.37-1.34-.45-1.16-1.11-1.47-1.11-1.47-.91-.62.07-.61.07-.61 1 .07 1.53 1.03 1.53 1.03.9 1.52 2.35 1.08 2.92.83.09-.65.35-1.08.63-1.33-2.22-.25-4.55-1.11-4.55-4.94 0-1.09.39-1.98 1.03-2.68-.1-.25-.45-1.27.1-2.64 0 0 .84-.27 2.75 1.02a9.5 9.5 0 0 1 5 0c1.91-1.29 2.75-1.02 2.75-1.02.55 1.37.2 2.39.1 2.64.64.7 1.03 1.59 1.03 2.68 0 3.84-2.34 4.69-4.57 4.94.36.31.68.92.68 1.85v2.74c0 .27.18.58.69.48A10 10 0 0 0 12 2Z"/></svg><span data-i18n="hero.src">View on GitHub</span></a>
+    </div>
+    <p class="meta"><span class="release-meta"></span><span data-i18n="hero.req">Android 8.0 or newer</span></p>
+  </div>
 </section>
 </main>
 
-<footer>
-  <span class="brandline"><span class="ring sm"></span>Maru</span>
-  <span data-i18n="footer.note">Maru does not host or provide any content. Anime and manga artwork belongs to its respective owners.</span>
+<footer class="footer">
+  <div class="wrap foot-grid">
+    <div class="foot-brand">
+      <a class="brand" href="#top" aria-label="Maru"><img src="logo-192.png" width="28" height="28" alt=""><span>Maru</span></a>
+      <p class="small" data-i18n="foot.about">An Android app for anime and manga, with sources you choose.</p>
+    </div>
+    <nav aria-label="Product"><h4 data-i18n="foot.product">Product</h4>
+      <a href="#features" data-i18n="nav.features">Features</a><a href="#gallery" data-i18n="nav.screens">Screenshots</a><a href="https://github.com/Torch121/Maru-releases/releases" rel="noopener" data-i18n="nav.download">Download</a></nav>
+    <nav aria-label="Resources"><h4 data-i18n="foot.res">Resources</h4>
+      <a href="https://github.com/Torch121/Maru-releases#readme" rel="noopener" data-i18n="foot.docs">Documentation</a><a href="#faq" data-i18n="nav.faq">FAQ</a><a href="https://github.com/Torch121/Maru-releases/releases" rel="noopener" data-i18n="foot.log">Changelog</a></nav>
+    <nav aria-label="Community"><h4 data-i18n="foot.com">Community</h4>
+      <a href="https://github.com/Torch121/Maru-releases" rel="noopener">GitHub</a><a href="https://github.com/Torch121/Maru-releases/issues" rel="noopener" data-i18n="foot.issues">Issues</a></nav>
+    <nav aria-label="Legal"><h4 data-i18n="foot.legal">Legal</h4>
+      <a href="https://github.com/Torch121/Maru-releases#disclaimer" rel="noopener" data-i18n="foot.disc">Disclaimer</a><a href="https://github.com/Torch121/Maru-releases/blob/main/SECURITY.md" rel="noopener" data-i18n="foot.sec">Security policy</a></nav>
+  </div>
+  <div class="wrap foot-note small">
+    <p data-i18n="footer.note">Maru does not host or provide any content. Anime and manga artwork belongs to its respective owners.</p>
+    <p>© 2026 Maru</p>
+  </div>
 </footer>
+
+<dialog id="lightbox" aria-label="Screenshot viewer">
+  <button class="icon-btn lb-close" id="lb-close" type="button" aria-label="Close" data-i18n-aria="close"><svg viewBox="0 0 24 24" class="ic" aria-hidden="true"><path d="m6 6 12 12M18 6 6 18" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg></button>
+  <button class="icon-btn lb-prev" id="lb-prev" type="button" aria-label="Previous" data-i18n-aria="prev"><svg viewBox="0 0 24 24" class="ic dir" aria-hidden="true"><path d="m15 5-7 7 7 7" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg></button>
+  <figure><img id="lb-img" alt="" width="591" height="1280"><figcaption id="lb-cap"></figcaption></figure>
+  <button class="icon-btn lb-next" id="lb-next" type="button" aria-label="Next" data-i18n-aria="next"><svg viewBox="0 0 24 24" class="ic dir" aria-hidden="true"><path d="m9 5 7 7-7 7" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg></button>
+</dialog>
 <script src="main.js"></script>
 </body>
 </html>
