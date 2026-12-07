@@ -217,8 +217,9 @@ dialog#lightbox figcaption{color:var(--mute);font-size:var(--t-small)}
 @media (max-width:980px){
   .links{display:none}
   .menu-btn{display:block}
-  .nav.open .links{display:flex;flex-direction:column;position:absolute;top:64px;inset-inline:0;background:#09090b;padding:var(--s2) var(--gutter) var(--s3);margin:0;gap:0;border-bottom:1px solid var(--line)}
-  .nav.open .links a{padding:.9rem .5rem;font-size:1.0625rem;border-bottom:1px solid var(--line);border-radius:0}
+  .nav.open{background:var(--bg)}
+  .nav.open .links{display:flex;flex-direction:column;position:absolute;top:64px;inset-inline:0;height:calc(100vh - 64px);height:calc(100dvh - 64px);overflow-y:auto;background:var(--bg);-webkit-backdrop-filter:none;backdrop-filter:none;border:0;border-top:1px solid var(--line);border-radius:0;padding:var(--s2) var(--gutter) var(--s3);margin:0;gap:0}
+  .nav.open .links a{border-radius:0!important;color:var(--ink);padding:.9rem .5rem;font-size:1.0625rem;border-bottom:1px solid var(--line);border-radius:0}
   .hero-grid{grid-template-columns:1fr;text-align:start}
   .hero-copy h1{max-width:14ch}
   .hero-shots{max-width:520px}
