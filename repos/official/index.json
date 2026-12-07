@@ -142,5 +142,8 @@
       "mediaType": "anime",
       "torrent": true
     }
-  ]
+  ],
+  "publicKey": "zmlzT12kpIMa1RzrYaYYXtMvP9tBjcWMOwEbON+HC8s=",
+  "publicKeyHint": "F696:72CC:D242:9CF4:EDFA:A3FF:2A5F:BB3D:B6E4:BE66:DFB1:FA0C:F5B1:2DA3:1FC7:CBAD",
+  "signature": "0XMSbtfIObJE+SQj/kZdfQ++i1Yf+VHBWktvTQXUZ8+r+T55ff7fy6/0b3lacpeA1OVVKrIxTYabxoSkH47KCA=="
 }
