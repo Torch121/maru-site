@@ -78,6 +78,69 @@
       "description": "Reference plugin demonstrating host.http, host.html, and host.settings.",
       "download": "plugins/reference-plugin.zip",
       "sha256": "bdc26de177332a5c118fe0ac802de3a60185e281906fbd1d14b50a282e953e65"
+    },
+    {
+      "id": "fm.anikoto.source",
+      "name": "AniKoto",
+      "version": 1,
+      "versionName": "1.0.0",
+      "pluginApi": ">=1.0 <2.0",
+      "minHostApi": 1,
+      "lang": "en",
+      "description": "AniKoto (anikototv.bz) anime provider supporting SUB/DUB, MegaPlay streams, and encrypted HLS sources.",
+      "download": "plugins/anikoto-plugin.zip",
+      "sha256": "6af5f3aabf0dfc34a937aa1e366f9aae85c811a187c8e5816bf21a958cc102f3"
+    },
+    {
+      "id": "fm.anilight.source",
+      "name": "AniLight",
+      "version": 1,
+      "versionName": "1.0.0",
+      "pluginApi": ">=1.0 <2.0",
+      "minHostApi": 1,
+      "lang": "en",
+      "description": "AniLight (anilight.live) anime provider with SUB/DUB streams and VTT subtitles.",
+      "download": "plugins/anilight-plugin.zip",
+      "sha256": "2f203dced611f009860ec76aa38fb86ad36560969d7506b5c847594235e6a488"
+    },
+    {
+      "id": "fm.anipm.source",
+      "name": "Ani.pm",
+      "version": 1,
+      "versionName": "1.0.0",
+      "pluginApi": ">=1.0 <2.0",
+      "minHostApi": 1,
+      "lang": "en",
+      "description": "Ani.pm (anipm.pk and backup domains) anime provider with SUB/DUB streams and VTT subtitles via the Ani.pm embed API.",
+      "download": "plugins/anipm-plugin.zip",
+      "sha256": "a128dea1aa22571a8936c5fc792ac8cb62b58d079050b891669d4c01092fdaf7"
+    },
+    {
+      "id": "to.mangafire.source",
+      "name": "MangaFire",
+      "version": 1,
+      "versionName": "1.0.0",
+      "pluginApi": ">=1.0 <2.0",
+      "minHostApi": 1,
+      "lang": "en",
+      "description": "MangaFire Manga, Manhwa, and Manhua provider with HMAC-signed API v2 queries, AES-256-GCM + deflate-raw response decoding, official/unofficial chapter deduplication, volume fallback, and CDN page resolution.",
+      "download": "plugins/mangafire-plugin.zip",
+      "sha256": "acb0b80903b6a6e8fbb1bf7892c74bd9c43479a60bd713690c3c4375b72db7e9",
+      "mediaType": "manga"
+    },
+    {
+      "id": "to.nyaa.source",
+      "name": "Nyaa",
+      "version": 1,
+      "versionName": "1.0.0",
+      "pluginApi": ">=1.0 <2.0",
+      "minHostApi": 1,
+      "lang": "en",
+      "description": "Nyaa (nyaa.si) anime torrent indexer providing batch and episode releases with group, language, seeder, and file list metadata.",
+      "download": "plugins/nyaa-plugin.zip",
+      "sha256": "726670eee3f4636965e2dd322bb5885d567c8418a846f69450023244f47fbc3e",
+      "mediaType": "anime",
+      "torrent": true
     }
   ]
 }
