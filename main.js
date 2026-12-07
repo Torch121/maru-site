@@ -73,6 +73,28 @@
   let lang='en';try{lang=localStorage.getItem('maru-lang')==='ar'?'ar':'en'}catch(e){}
   const t=k=>((lang==='ar'?AR:EN)[k])||EN[k]||k;
 
+  /* ---------- theme ---------- */
+  const root=document.documentElement,mq=matchMedia('(prefers-color-scheme: light)');
+  const TL={en:{light:'Switch to light mode',dark:'Switch to dark mode',lbl:{light:'Light mode',dark:'Dark mode'}},ar:{light:'التبديل إلى المظهر الفاتح',dark:'التبديل إلى المظهر الداكن',lbl:{light:'المظهر الفاتح',dark:'المظهر الداكن'}}};
+  let stored=null;try{stored=localStorage.getItem('maru-theme')}catch(e){}
+  const curTheme=()=>root.dataset.theme==='light'?'light':'dark';
+  function renderTheme(){
+    const cur=curTheme(),next=cur==='light'?'dark':'light',L=TL[lang];
+    $('#theme-toggle').setAttribute('aria-label',L[next]);
+    $('#theme-row').setAttribute('aria-label',L[next]);
+    $('#theme-row-label').textContent=L.lbl[next];
+    $('meta[name=theme-color]').content=cur==='light'?'#fafafa':'#09090b';
+  }
+  function setTheme(v,save){
+    root.dataset.theme=v;
+    if(save){try{localStorage.setItem('maru-theme',v)}catch(e){}}
+    renderTheme();
+  }
+  const flip=()=>setTheme(curTheme()==='light'?'dark':'light',true);
+  $('#theme-toggle').addEventListener('click',flip);
+  $('#theme-row').addEventListener('click',flip);
+  mq.addEventListener&&mq.addEventListener('change',e=>{let s=null;try{s=localStorage.getItem('maru-theme')}catch(x){}if(s!=='light'&&s!=='dark')setTheme(e.matches?'light':'dark',false)});
+
   function applyLang(){
     const h=document.documentElement;
     h.lang=lang;h.dir=lang==='ar'?'rtl':'ltr';
@@ -84,7 +106,7 @@
     $('#lang-toggle').setAttribute('aria-label',lang==='ar'?'Switch to English':'التبديل إلى العربية');
     $('#menu-btn').setAttribute('aria-label',lang==='ar'?'القائمة':'Menu');
     document.title=t('_title');$('meta[name=description]').content=t('_desc');
-    renderRelease();renderRepoPlugins();
+    renderTheme();renderRelease();renderRepoPlugins();
     h.classList.remove('pending');
   }
   $('#lang-toggle').addEventListener('click',()=>{
