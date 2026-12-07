@@ -1,4 +1,5 @@
 @font-face{font-family:"Inter";src:url(inter.woff2) format("woff2");font-weight:400 700;font-display:swap}
+svg.i-sun,svg.i-moon{width:20px;height:20px;max-width:24px;max-height:24px}
 :root{
   /* surfaces */
   --bg:#09090b;--bg-2:#111113;--bg-3:#18181b;
