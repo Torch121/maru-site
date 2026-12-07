@@ -120,7 +120,8 @@ html[dir=rtl] .h-right{transform:translateX(14%) scale(.9)}
 .feat-track{grid-template-columns:.8fr 1.2fr}
 .feat-media{display:flex;justify-content:center;gap:var(--s2)}
 .feat-media.pair .device{max-width:230px}
-.feat-media.pair .offset{margin-top:var(--s4)}
+.feat-media.pair{align-items:flex-start}
+.feat-media.pair .device{flex:1 1 0}
 .feat-media.single .device{max-width:290px}
 .ticks{list-style:none;display:grid;gap:.6rem;margin-top:var(--s2)}
 .ticks li{position:relative;padding-inline-start:1.5rem;color:var(--mute);font-size:1rem;line-height:1.55}
