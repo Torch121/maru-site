@@ -6,7 +6,7 @@
   /* ---------- i18n: English is read from the HTML, Arabic lives here ---------- */
   const AR={
     "skip":"انتقل إلى المحتوى",
-    "nav.features":"المميزات","nav.player":"المشغّل","nav.plugins":"الإضافات","nav.screens":"لقطات الشاشة","nav.faq":"الأسئلة الشائعة","nav.download":"تحميل",
+    "nav.features":"المميزات","nav.player":"المشغّل","nav.plugins":"الإضافات","nav.screens":"لقطات الشاشة","nav.faq":"الأسئلة الشائعة","nav.styles":"الأنماط","st.kicker":"مظهران","st.title":"زجاج سائل أو Material.","st.lead":"يأتي مارو بنمطين للواجهة. اختر ما يناسبك من الإعدادات، المظهر.","st.glass":"زجاج سائل","st.material":"Material","nav.download":"تحميل",
     "hero.title":"أنمي ومانجا. في مكان واحد.",
     "hero.lead":"اكتشف، شاهد، اقرأ، وتابع تقدمك في تطبيق أندرويد واحد صُمّم حولك.",
     "hero.get":"حمّل لأندرويد","hero.src":"عرض على GitHub","hero.req":"يتطلب أندرويد 8.0 أو أحدث",
@@ -157,6 +157,11 @@
   }),{rootMargin:'-40% 0px -55% 0px'});
   secs.forEach(s=>s&&so.observe(s));
 
+  /* ---------- style tabs ---------- */
+  $$('.style-tab').forEach(t=>t.addEventListener('click',()=>{
+    $$('.style-tab').forEach(x=>{const on=x===t;x.setAttribute('aria-selected',on);$('#'+x.getAttribute('aria-controls')).hidden=!on});
+  }));
+
   /* ---------- gallery + lightbox ---------- */
   const rail=$('#rail'),slides=$$('.slide');
   const step=()=>(slides[0].getBoundingClientRect().width+24)*(lang==='ar'?-1:1);
@@ -194,7 +199,7 @@
 
   /* ---------- entrance (subtle, off for reduced motion) ---------- */
   if(!reduce&&'IntersectionObserver' in window){
-    document.documentElement.classList.add('js');
+    document.documentElement.classList.add("js");
     const io=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting){e.target.classList.add('in');io.unobserve(e.target)}}),{threshold:.12});
     $$('.section .sec-head,.feature,.steps-list,.plugin-grid>.panel,.specs,.faq').forEach(el=>{
       if(el.getBoundingClientRect().top<innerHeight)return;

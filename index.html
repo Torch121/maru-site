@@ -7,7 +7,7 @@
 <title>Maru: anime and manga for Android</title>
 <meta name="description" content="Maru is an Android app to discover, watch, read and track anime and manga. Bring your own sources through plugins and sync with AniList and MyAnimeList.">
 <link rel="canonical" href="https://torch121.github.io/maru-site/">
-<meta name="theme-color" content="#0b0b0f">
+<meta name="theme-color" content="#09090b">
 <meta name="color-scheme" content="dark">
 <meta property="og:type" content="website">
 <meta property="og:site_name" content="Maru">
@@ -34,6 +34,7 @@
     <nav class="links" id="menu" aria-label="Main">
       <a href="#features" data-i18n="nav.features">Features</a>
       <a href="#player" data-i18n="nav.player">Player</a>
+      <a href="#styles" data-i18n="nav.styles">Styles</a>
       <a href="#plugins" data-i18n="nav.plugins">Plugins</a>
       <a href="#gallery" data-i18n="nav.screens">Screenshots</a>
       <a href="#faq" data-i18n="nav.faq">FAQ</a>
@@ -148,6 +149,27 @@
         <div><dt data-i18n="p.s4t">Controls</dt><dd data-i18n="p.s4">Skip Intro, Picture-in-Picture, mini player bar, orientation lock and configurable gestures.</dd></div>
         <div><dt data-i18n="p.s5t">Preferences</dt><dd data-i18n="p.s5">Buffer presets (Low Latency, Balanced, Large) and Ambient Mode with a low-power or full backdrop.</dd></div>
       </dl>
+    </div>
+  </div>
+  <div class="wrap"><div class="land"><img src="player-land-360.webp" srcset="player-land-360.webp 640w, player-land.webp 1280w" sizes="(max-width:700px) 92vw, 640px" width="1280" height="591" alt="Player in landscape with skip intro and the control row" loading="lazy" decoding="async"></div></div>
+</section>
+
+<section class="section" id="styles">
+  <div class="wrap">
+    <header class="sec-head">
+      <p class="kicker" data-i18n="st.kicker">Two looks</p>
+      <h2 data-i18n="st.title">Liquid Glass or Material.</h2>
+      <p data-i18n="st.lead">Maru ships with two interface styles. Pick the one that feels right in Settings, Appearance.</p>
+    </header>
+    <div class="style-tabs" role="tablist" aria-label="Style">
+      <button class="style-tab" role="tab" id="tab-glass" aria-selected="true" aria-controls="panel-glass" type="button" data-i18n="st.glass">Liquid Glass</button>
+      <button class="style-tab" role="tab" id="tab-material" aria-selected="false" aria-controls="panel-material" type="button" data-i18n="st.material">Material</button>
+    </div>
+    <div class="style-panel" id="panel-glass" role="tabpanel" aria-labelledby="tab-glass">
+      <div class="style-grid"><div class="device"><img src="explore-360.webp" srcset="explore-360.webp 360w, explore.webp 591w" sizes="(max-width:700px) 44vw, 260px" width="591" height="1280" alt="Explore in Liquid Glass style" loading="lazy" decoding="async"></div><div class="device"><img src="details-360.webp" srcset="details-360.webp 360w, details.webp 591w" sizes="(max-width:700px) 44vw, 260px" width="591" height="1280" alt="Title details in Liquid Glass style" loading="lazy" decoding="async"></div><div class="device"><img src="settings-360.webp" srcset="settings-360.webp 360w, settings.webp 591w" sizes="(max-width:700px) 44vw, 260px" width="591" height="1280" alt="Settings in Liquid Glass style" loading="lazy" decoding="async"></div><div class="device"><img src="episodes-360.webp" srcset="episodes-360.webp 360w, episodes.webp 591w" sizes="(max-width:700px) 44vw, 260px" width="591" height="1280" alt="Episodes sheet in Liquid Glass style" loading="lazy" decoding="async"></div></div>
+    </div>
+    <div class="style-panel" id="panel-material" role="tabpanel" aria-labelledby="tab-material" hidden>
+      <div class="style-grid"><div class="device"><img src="m-explore-360.webp" srcset="m-explore-360.webp 360w, m-explore.webp 591w" sizes="(max-width:700px) 44vw, 260px" width="591" height="1280" alt="Explore in Material style" loading="lazy" decoding="async"></div><div class="device"><img src="m-details-360.webp" srcset="m-details-360.webp 360w, m-details.webp 591w" sizes="(max-width:700px) 44vw, 260px" width="591" height="1280" alt="Title details in Material style" loading="lazy" decoding="async"></div><div class="device"><img src="m-settings-360.webp" srcset="m-settings-360.webp 360w, m-settings.webp 591w" sizes="(max-width:700px) 44vw, 260px" width="591" height="1280" alt="Settings in Material style" loading="lazy" decoding="async"></div><div class="device"><img src="m-episodes-360.webp" srcset="m-episodes-360.webp 360w, m-episodes.webp 591w" sizes="(max-width:700px) 44vw, 260px" width="591" height="1280" alt="Episodes sheet in Material style" loading="lazy" decoding="async"></div></div>
     </div>
   </div>
 </section>
