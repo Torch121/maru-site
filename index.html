@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
-<script>try{var th=localStorage.getItem('maru-theme');if(th!=='light'&&th!=='dark')th=matchMedia('(prefers-color-scheme: light)').matches?'light':'dark';document.documentElement.dataset.theme=th;if(localStorage.getItem('maru-lang')==='ar'){var h=document.documentElement;h.lang='ar';h.dir='rtl'}}catch(e){}</script>
+<script>try{var th=localStorage.getItem('maru-theme');if(th!=='light'&&th!=='dark')th='dark';document.documentElement.dataset.theme=th;if(localStorage.getItem('maru-lang')==='ar'){var h=document.documentElement;h.lang='ar';h.dir='rtl'}}catch(e){}</script>
 <title>Maru: anime and manga for Android</title>
 <meta name="description" content="Maru is an Android app to discover, watch, read and track anime and manga. Bring your own sources through plugins.">
 <link rel="canonical" href="https://torch121.github.io/maru-site/">
@@ -20,7 +20,7 @@
 <link rel="icon" type="image/png" sizes="64x64" href="favicon-64.png">
 <link rel="apple-touch-icon" href="logo-192.png">
 <link rel="preload" href="inter.woff2" as="font" type="font/woff2" crossorigin>
-<link rel="stylesheet" href="style.css?v=2">
+<link rel="stylesheet" href="style.css?v=3">
 <script type="application/ld+json">{"@context":"https://schema.org","@type":"SoftwareApplication","name":"Maru","operatingSystem":"Android 8.0+","applicationCategory":"MultimediaApplication","url":"https://torch121.github.io/maru-site/","downloadUrl":"https://github.com/Torch121/Maru-releases/releases","offers":{"@type":"Offer","price":"0","priceCurrency":"USD"}}</script>
 </head>
 <body>
@@ -34,7 +34,7 @@
 </header>
 <main id="top">
 <section class="hero">
-  <img class="logo" src="logo-192.png" width="88" height="88" alt="Maru">
+  <span class="eyebrow" data-i18n="eb">Anime · Manga · Android</span><br><img class="logo" src="logo-192.png" width="88" height="88" alt="Maru">
   <h1 data-i18n="h1">Your anime and manga.<br>One place.</h1>
   <p class="lead" data-i18n="lead">Discover, watch, read and track, in one Android app.</p>
   <div class="cta">
@@ -101,6 +101,6 @@
 </section>
 </main>
 <footer class="foot"><span>Maru</span><a href="https://github.com/Torch121/Maru-releases" rel="noopener">GitHub</a></footer>
-<script src="main.js?v=2" defer></script>
+<script src="main.js?v=3" defer></script>
 </body>
 </html>

@@ -1,9 +1,9 @@
 @font-face{font-family:Inter;src:url(inter.woff2) format("woff2");font-weight:100 900;font-display:swap}
-:root{--bg:#09090b;--surf:#131316;--surf2:#1c1c20;--ink:#fafafa;--mute:#a1a1aa;--line:rgba(255,255,255,.09);--pri:#fafafa;--on:#09090b;--tonal:#27272a;--ease:cubic-bezier(.2,.7,.2,1);color-scheme:dark}
-[data-theme=light]{--bg:#fafafa;--surf:#f1f1f3;--surf2:#e8e8eb;--ink:#18181b;--mute:#52525b;--line:rgba(9,9,11,.1);--pri:#18181b;--on:#fafafa;--tonal:#e4e4e7;color-scheme:light}
+:root{--bg:#09090b;--c0:#0c0c0e;--c1:#141418;--c2:#1d1d22;--c3:#2a2a31;--c4:#383842;--surf:var(--c1);--surf2:var(--c2);--ink:#f4f4f5;--mute:#a1a1aa;--line:#27272a;--outline:#3f3f46;--pri:#fafafa;--on:#09090b;--tonal:var(--c4);--spring:cubic-bezier(.34,1.56,.64,1);--ease:cubic-bezier(.2,.7,.2,1);color-scheme:dark}
+[data-theme=light]{--bg:#faf9f8;--c0:#f7f5f2;--c1:#f1eee9;--c2:#efece8;--c3:#e6e2dc;--c4:#dcd7d1;--ink:#141416;--mute:#65656d;--line:#e2ddd7;--outline:#a1a1aa;--pri:#18181b;--on:#ffffff;color-scheme:light}
 *{box-sizing:border-box;margin:0}
 html{scroll-behavior:smooth;background:var(--bg)}
-body{background:var(--bg);color:var(--ink);font:400 1.0625rem/1.6 Inter,"Noto Sans Arabic",system-ui,sans-serif;-webkit-font-smoothing:antialiased;overflow-x:hidden}
+body{background:var(--bg);color:var(--ink);font:400 1rem/1.5 Roboto,Inter,"Noto Sans Arabic",system-ui,sans-serif;letter-spacing:.01em;-webkit-font-smoothing:antialiased;overflow-x:hidden}
 img{display:block;max-width:100%;height:auto}
 a{color:inherit}
 p{color:var(--mute)}
@@ -70,3 +70,37 @@ details p{margin-top:.6rem}
 html[dir=rtl] .meta .release-meta:not(:empty)::after{content:" · "}
 @media (max-width:560px){.btn{height:48px;padding:0 1.4rem}.rail img{width:70vw}.s.side{transform:translateY(24px)}}
 @media (prefers-reduced-motion:reduce){*{transition:none!important;scroll-behavior:auto!important}}
+
+/* ---- Maru app Material 3 parity ---- */
+h1{font-weight:500;letter-spacing:-.02em}
+h2{font-weight:500;letter-spacing:-.01em}
+h3{font-weight:500;font-size:1.25rem}
+.bar{position:sticky;top:.75rem;margin:.75rem auto 0;max-width:1040px;width:calc(100% - 1.5rem);padding:.4rem .5rem .4rem 1rem;border-radius:999px;background:var(--c2);border:1px solid var(--line);backdrop-filter:none}
+html[dir=rtl] .bar{padding:.4rem 1rem .4rem .5rem}
+.btn{height:48px;border-radius:999px;font-weight:500;letter-spacing:.02em;position:relative;overflow:hidden}
+.btn.small{height:36px;border-radius:999px}
+.chip{height:36px;border-radius:999px;padding:0 14px;background:var(--c4);position:relative;overflow:hidden}
+.icon{position:relative;overflow:hidden}
+.tonal{background:var(--c4);color:var(--ink)}
+.btn,.chip,.icon{transition:transform .45s var(--spring),background .2s}
+.btn:active,.chip:active,.icon:active{transform:scale(.92);transition-duration:.1s}
+.card{background:var(--c1);border:1px solid var(--line);border-radius:24px;transition:transform .45s var(--spring),background .2s}
+a.card:active,.card.press:active{transform:scale(.975);transition-duration:.1s}
+.card:active{transform:none}
+.grid4 .card{cursor:pointer}
+.grid4 .card:active{transform:scale(.975);transition-duration:.1s}
+.grid4 .card:hover{background:var(--c2)}
+.btn:hover{box-shadow:none;filter:brightness(1.08)}
+.s,.rail img{border-radius:24px;border-color:var(--outline)}
+.repo-url{background:var(--c0);border-radius:16px;border:1px solid var(--line)}
+.repo-plugin{background:var(--c2);border-radius:16px}
+.rp-badge{border-radius:999px;background:var(--c4);color:var(--ink);padding:.1rem .65rem}
+.faq{gap:2px}
+details{background:var(--c1);border-radius:6px;border:0;padding:1rem 1.25rem;transition:background .2s}
+details:first-child{border-radius:24px 24px 6px 6px}
+details:last-child{border-radius:6px 6px 24px 24px}
+details:hover{background:var(--c2)}
+.ripple{position:absolute;border-radius:50%;background:currentColor;opacity:.18;transform:scale(0);animation:rip .6s var(--ease) forwards;pointer-events:none}
+@keyframes rip{to{transform:scale(1);opacity:0}}
+.eyebrow{display:inline-flex;height:28px;align-items:center;padding:0 12px;border-radius:999px;background:var(--c4);font-size:.75rem;font-weight:500;letter-spacing:.06em;text-transform:uppercase;margin-bottom:1rem}
+html[dir=rtl] .eyebrow{letter-spacing:0}
