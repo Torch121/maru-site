@@ -148,6 +148,7 @@ html{scrollbar-width:thin}
 .desktop-platforms{display:flex;flex-wrap:wrap;justify-content:center;gap:.5rem;margin:1.35rem auto 0;padding:0;list-style:none}
 .desktop-platforms li{display:flex;align-items:center;justify-content:center;gap:.5rem;min-height:40px;padding:.375rem .65rem .375rem .75rem;padding-inline:.75rem .65rem;border:1px solid var(--line);border-radius:999px;background:var(--c1);font-size:.85rem;font-weight:550}
 .desktop-platforms svg{flex:none;color:var(--mute);width:17px;height:17px}
+.desktop-platforms .linux-icon{flex:none;width:20px;height:20px;background:var(--mute);mask:url("linux-tux.svg") center/contain no-repeat}
 .platform-status{padding:.15rem .5rem;border-radius:999px;background:var(--c3);color:var(--ink);font-size:.72rem;font-weight:500;white-space:nowrap}
 @supports (animation-timeline: scroll()) {
   @media (prefers-reduced-motion: no-preference) {
