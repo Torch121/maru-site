@@ -14,12 +14,12 @@
   $('#lang-toggle').addEventListener('click',()=>{lang=lang==='ar'?'en':'ar';try{localStorage.setItem('maru-lang',lang)}catch(e){}applyLang()});
   $('#theme-toggle').addEventListener('click',()=>{const h=document.documentElement;const n=h.dataset.theme==='light'?'dark':'light';h.dataset.theme=n;try{localStorage.setItem('maru-theme',n)}catch(e){}applyThemeShots()});
   /* ---------- theme-matched screenshots ---------- */
-  const SHOT_NAMES={'m-explore':{d360:'54-m-explore-dark-360.webp',d:'53-m-explore-dark.webp',l360:'65-m-explore-light-360.webp',l:'59-m-explore-light.webp'},'m-details':{d360:'40-m-details-dark-360.webp',d:'63-m-details-dark.webp',l360:'73-m-details-light-360.webp',l:'84-m-details-light.webp'},'m-library':{d360:'86-m-library-dark-360.webp',d:'83-m-library-dark.webp',l360:'92-m-library-light-360.webp',l:'94-m-library-light.webp'}};
   function applyThemeShots(){
-    const th=document.documentElement.dataset.theme==='light'?'l':'d';
+    const th=document.documentElement.dataset.theme==='light'?'light':'dark';
     $$('.themed').forEach(im=>{
-      const n=SHOT_NAMES[im.dataset.base];if(!n)return;
-      im.src=n[th+'360'];im.srcset=n[th+'360']+' 360w, '+n[th]+' 591w';
+      const base=`maru-1530-${im.dataset.base}-${th}`;
+      im.srcset=`${base}-360.webp 360w, ${base}.webp 591w`;
+      im.src=`${base}-360.webp`;
     });
   }
   /* ---------- latest release (falls back to nothing if the API is unreachable) ---------- */

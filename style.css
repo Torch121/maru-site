@@ -142,4 +142,4 @@ html{scrollbar-width:thin}
 .gal img{width:100%;max-width:200px}
 @media (max-width:820px){.gal{grid-template-columns:repeat(3,1fr)}}
 @media (max-width:560px){.gal{grid-template-columns:repeat(2,1fr);gap:.75rem}.s.side{width:24vw}.s{width:34vw}.shots{gap:.5rem}.s,.s.side,.gal img{border-radius:16px}}
-@media (max-width:560px){.gal img:last-child{grid-column:1/-1;width:calc(50% - .375rem)}}
+@media (max-width:560px){.gal img:nth-child(odd):last-child{grid-column:1/-1;width:calc(50% - .375rem)}}
