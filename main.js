@@ -12,7 +12,16 @@
     renderRelease();
   }
   $('#lang-toggle').addEventListener('click',()=>{lang=lang==='ar'?'en':'ar';try{localStorage.setItem('maru-lang',lang)}catch(e){}applyLang()});
-  $('#theme-toggle').addEventListener('click',()=>{const h=document.documentElement;const n=h.dataset.theme==='light'?'dark':'light';h.dataset.theme=n;try{localStorage.setItem('maru-theme',n)}catch(e){}});
+  $('#theme-toggle').addEventListener('click',()=>{const h=document.documentElement;const n=h.dataset.theme==='light'?'dark':'light';h.dataset.theme=n;try{localStorage.setItem('maru-theme',n)}catch(e){}applyThemeShots()});
+  /* ---------- theme-matched screenshots ---------- */
+  const SHOT_NAMES={'m-explore':{d360:'54-m-explore-dark-360.webp',d:'53-m-explore-dark.webp',l360:'65-m-explore-light-360.webp',l:'59-m-explore-light.webp'},'m-details':{d360:'40-m-details-dark-360.webp',d:'63-m-details-dark.webp',l360:'73-m-details-light-360.webp',l:'84-m-details-light.webp'},'m-library':{d360:'86-m-library-dark-360.webp',d:'83-m-library-dark.webp',l360:'92-m-library-light-360.webp',l:'94-m-library-light.webp'}};
+  function applyThemeShots(){
+    const th=document.documentElement.dataset.theme==='light'?'l':'d';
+    $$('.themed').forEach(im=>{
+      const n=SHOT_NAMES[im.dataset.base];if(!n)return;
+      im.src=n[th+'360'];im.srcset=n[th+'360']+' 360w, '+n[th]+' 591w';
+    });
+  }
   /* ---------- latest release (falls back to nothing if the API is unreachable) ---------- */
   let release=null;
   fetch('https://api.github.com/repos/Torch121/Maru-releases/releases/latest').then(r=>r.ok?r.json():null).then(j=>{if(j&&j.tag_name){release=j;renderRelease()}}).catch(()=>{});
@@ -33,6 +42,7 @@
 
 
   applyLang();
+  applyThemeShots();
 })();
 
 document.addEventListener('pointerdown',e=>{const t=e.target.closest('.btn,.chip,.icon');if(!t)return;const r=t.getBoundingClientRect(),d=Math.max(r.width,r.height)*2,s=document.createElement('span');s.className='ripple';s.style.cssText=`width:${d}px;height:${d}px;left:${e.clientX-r.left-d/2}px;top:${e.clientY-r.top-d/2}px`;t.appendChild(s);setTimeout(()=>s.remove(),650)});
