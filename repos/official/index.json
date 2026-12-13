@@ -168,9 +168,35 @@
       "download": "plugins/mangaread-plugin.zip",
       "sha256": "d8737b832ccd1aba9dddec3bd6e2675f07422e4c1f37cf97070b4a0c57d7e179",
       "mediaType": "manga"
+    },
+    {
+      "id": "com.animee4up.source",
+      "name": "Anime4up",
+      "version": 1,
+      "versionName": "1.0.0",
+      "pluginApi": ">=1.0 <2.0",
+      "minHostApi": 1,
+      "lang": "ar",
+      "description": "Anime4up (animee4up.com) Arabic anime provider supporting Anime4up HLS servers with VTT subtitles and intro/outro skip segments, MP4Upload, Uqload, OK.ru, and 4shared.",
+      "download": "plugins/anime4up-plugin.zip",
+      "sha256": "c52fbe8ca2d9b120cf371dc69a34fe6665d812fda84c5a1d4d83c85822edadec",
+      "mediaType": "anime"
+    },
+    {
+      "id": "com.mangadar.source",
+      "name": "MangaDar",
+      "version": 1,
+      "versionName": "1.0.0",
+      "pluginApi": ">=1.0 <2.0",
+      "minHostApi": 1,
+      "lang": "ar",
+      "description": "MangaDar (mangadar.com) Arabic Manga, Manhwa, and Manhua provider with search, browsing, metadata, JSON chapter list parsing, and signed page URL decoding.",
+      "download": "plugins/mangadar-plugin.zip",
+      "sha256": "49a7e500d93163b93972360874ce9b9a98820e7a85ef0b7165327ca0ec7cb1ed",
+      "mediaType": "manga"
     }
   ],
   "publicKey": "zmlzT12kpIMa1RzrYaYYXtMvP9tBjcWMOwEbON+HC8s=",
   "publicKeyHint": "F696:72CC:D242:9CF4:EDFA:A3FF:2A5F:BB3D:B6E4:BE66:DFB1:FA0C:F5B1:2DA3:1FC7:CBAD",
-  "signature": "Rb609vAkb96gxLUYqnG32JNT627TTGrcg4hSsI/Ir9whH7ZJtV34+qQldmBUpyKkrqkDtITIkbnKzr0FvN4FCw=="
+  "signature": "HCaTfcWx59iPq9RDxCB326sMtfNJw7INjbiQYvWvUuwCB86Ubsyo1ZHF5vxJ4kfqOnQMJwqBgUyhcjpera57Bg=="
 }
