@@ -141,9 +141,61 @@
       "sha256": "726670eee3f4636965e2dd322bb5885d567c8418a846f69450023244f47fbc3e",
       "mediaType": "anime",
       "torrent": true
+    },
+    {
+      "id": "com.mangapill.source",
+      "name": "Mangapill",
+      "version": 1,
+      "versionName": "1.0.0",
+      "pluginApi": ">=1.0 <2.0",
+      "minHostApi": 1,
+      "lang": "en",
+      "description": "Mangapill Manga, Manhwa, and Manhua provider with search, newest releases browsing, metadata, chapter parsing, and Referer-authenticated page resolution.",
+      "download": "plugins/mangapill-plugin.zip",
+      "sha256": "c6809346314d885e33813a6fd589762266962c556b209326f787f220b4d144bf",
+      "mediaType": "manga"
+    },
+    {
+      "id": "com.mirascans.source",
+      "name": "Mirascans",
+      "version": 1,
+      "versionName": "1.0.0",
+      "pluginApi": ">=1.0 <2.0",
+      "minHostApi": 1,
+      "lang": "en",
+      "description": "Mirascans Manga, Manhwa, and Manhua provider backed by search-index filtering, series metadata, chapter lists, and direct page resolution.",
+      "download": "plugins/mirascans-plugin.zip",
+      "sha256": "bf72ed6251971d1d9989a7b8c1888126507f6e9e0994568e8ade4cae6a63b84a",
+      "mediaType": "manga"
+    },
+    {
+      "id": "org.mangadex.source",
+      "name": "MangaDex",
+      "version": 1,
+      "versionName": "1.0.0",
+      "pluginApi": ">=1.0 <2.0",
+      "minHostApi": 1,
+      "lang": "en",
+      "description": "MangaDex API v5 Manga, Manhwa, and Manhua provider with browser WAF verification handoff, multi-language chapter feeds, and MangaDex@Home page resolution.",
+      "download": "plugins/mangadex-plugin.zip",
+      "sha256": "a4b5b2b32a92ac132d1f74df2928ce6acd88c522ab3b32bdba04bd4ae504fbff",
+      "mediaType": "manga"
+    },
+    {
+      "id": "org.mangaread.source",
+      "name": "MangaRead",
+      "version": 1,
+      "versionName": "1.0.0",
+      "pluginApi": ">=1.0 <2.0",
+      "minHostApi": 1,
+      "lang": "en",
+      "description": "MangaRead Manga, Manhwa, and Manhua provider with search, popularity browsing, metadata, chapter listings, and page image resolution.",
+      "download": "plugins/mangaread-plugin.zip",
+      "sha256": "d8737b832ccd1aba9dddec3bd6e2675f07422e4c1f37cf97070b4a0c57d7e179",
+      "mediaType": "manga"
     }
   ],
   "publicKey": "zmlzT12kpIMa1RzrYaYYXtMvP9tBjcWMOwEbON+HC8s=",
   "publicKeyHint": "F696:72CC:D242:9CF4:EDFA:A3FF:2A5F:BB3D:B6E4:BE66:DFB1:FA0C:F5B1:2DA3:1FC7:CBAD",
-  "signature": "IOJCSA0CsMzhBd4WkhW5+YuSDJ+W6mSumDh+7mw1ONlGCgADAYyryXSSrvOKBo3hWjeTUIVmntKgV5Xmr5v3Aw=="
+  "signature": "2ETO0mg995gjqlFYx3t4lQAI0hJX7k4pkq/0UC4y+y3U9YoZbBvAHtP/EQ0+KTgfIacAAprorNc5NbNWibsPAw=="
 }
