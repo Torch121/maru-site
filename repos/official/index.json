@@ -104,19 +104,6 @@
       "sha256": "a128dea1aa22571a8936c5fc792ac8cb62b58d079050b891669d4c01092fdaf7"
     },
     {
-      "id": "to.mangafire.source",
-      "name": "MangaFire",
-      "version": 1,
-      "versionName": "1.0.0",
-      "pluginApi": ">=1.0 <2.0",
-      "minHostApi": 1,
-      "lang": "en",
-      "description": "MangaFire Manga, Manhwa, and Manhua provider with HMAC-signed API v2 queries, AES-256-GCM + deflate-raw response decoding, official/unofficial chapter deduplication, volume fallback, and CDN page resolution.",
-      "download": "plugins/mangafire-plugin.zip",
-      "sha256": "acb0b80903b6a6e8fbb1bf7892c74bd9c43479a60bd713690c3c4375b72db7e9",
-      "mediaType": "manga"
-    },
-    {
       "id": "to.nyaa.source",
       "name": "Nyaa",
       "version": 1,
@@ -185,5 +172,5 @@
   ],
   "publicKey": "zmlzT12kpIMa1RzrYaYYXtMvP9tBjcWMOwEbON+HC8s=",
   "publicKeyHint": "F696:72CC:D242:9CF4:EDFA:A3FF:2A5F:BB3D:B6E4:BE66:DFB1:FA0C:F5B1:2DA3:1FC7:CBAD",
-  "signature": "D6f+79jwjzbgcZ1O33KztTKYv2P3Di9QVmAnab6p9Dtr3MOkUq51YkUqrb9g++ZHpLNInKjyWLUfvRpyxzDzDg=="
+  "signature": "Rb609vAkb96gxLUYqnG32JNT627TTGrcg4hSsI/Ir9whH7ZJtV34+qQldmBUpyKkrqkDtITIkbnKzr0FvN4FCw=="
 }
