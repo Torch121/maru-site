@@ -164,3 +164,6 @@ html{scrollbar-width:thin}
   .brand{gap:.45rem}
   .brand img{width:28px;height:28px}
 }
+
+
+.platform-icons{display:inline-flex!important;align-items:center;gap:.25rem}.platform-icon{display:block!important;width:20px;height:20px;flex:none}.linux-icon{display:block!important;width:20px;height:20px;flex:none;background:currentColor;mask:url("linux-tux.svg") center/contain no-repeat}
