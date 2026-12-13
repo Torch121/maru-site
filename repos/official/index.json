@@ -44,14 +44,14 @@
     {
       "id": "to.comix.source",
       "name": "Comix.to",
-      "version": 3,
-      "versionName": "1.0.2",
+      "version": 4,
+      "versionName": "1.0.3",
       "pluginApi": ">=1.0 <2.0",
       "minHostApi": 1,
       "lang": "en",
       "description": "Comix.to Manga, Manhwa, and Manhua provider with signed API queries, encrypted v2 response decoding, multi-page chapter listings, and direct page image resolution.",
       "download": "plugins/comix-plugin.zip",
-      "sha256": "d7c40121fb4be3bbe4726ff7d2b3c57bd224e413c89977973e14670056e7fc56",
+      "sha256": "923000eb583fa32e829b3af022fc5ee982f47b6dc2b02e98c8f979a71ffd7246",
       "mediaType": "manga"
     },
     {
@@ -145,5 +145,5 @@
   ],
   "publicKey": "zmlzT12kpIMa1RzrYaYYXtMvP9tBjcWMOwEbON+HC8s=",
   "publicKeyHint": "F696:72CC:D242:9CF4:EDFA:A3FF:2A5F:BB3D:B6E4:BE66:DFB1:FA0C:F5B1:2DA3:1FC7:CBAD",
-  "signature": "uyXYtQmFaOtLjTHZIUNQPLkO2tBx0SBsjVkJaqThPrHpb1hjlM1SdtibHuekJQy39EcJ5Vinry7ouAPJ4W9HDw=="
+  "signature": "IOJCSA0CsMzhBd4WkhW5+YuSDJ+W6mSumDh+7mw1ONlGCgADAYyryXSSrvOKBo3hWjeTUIVmntKgV5Xmr5v3Aw=="
 }
