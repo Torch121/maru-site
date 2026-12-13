@@ -5,6 +5,27 @@
   $$('[data-i18n]').forEach(el=>{EN[el.dataset.i18n]=el.innerHTML});
   let lang='en';try{lang=localStorage.getItem('maru-lang')==='ar'?'ar':'en'}catch(e){}
   const t=k=>(lang==='ar'&&AR[k])||EN[k]||'';
+  function visitorPlatform(){
+    const ua=navigator.userAgent||'';
+    const p=(navigator.userAgentData&&navigator.userAgentData.platform)||navigator.platform||'';
+    if(/Android/i.test(ua)||/Android/i.test(p)) return 'android';
+    if(/iPhone|iPad|iPod/i.test(ua)||/iOS/i.test(p)) return 'apple';
+    if(/Windows/i.test(p)||/Windows/i.test(ua)) return 'windows';
+    if(/Mac/i.test(p)||/Macintosh/i.test(ua)) return 'apple';
+    if(/Linux/i.test(p)||/Linux/i.test(ua)) return 'linux';
+    return 'generic';
+  }
+  function renderPlatformIcons(){
+    const p=visitorPlatform();
+    const icons={
+      android:'<svg class="visitor-icon" viewBox="0 0 24 24"><path fill="currentColor" d="M17.6 9.48 19.44 6.3a.5.5 0 0 0-.87-.5l-1.86 3.22a9.9 9.9 0 0 0-9.42 0L5.43 5.8a.5.5 0 1 0-.87.5L6.4 9.48A8.5 8.5 0 0 0 2 16h20a8.5 8.5 0 0 0-4.4-6.52ZM7 13.5a.75.75 0 1 1 0-1.5.75.75 0 0 1 0 1.5Zm10 0a.75.75 0 1 1 0-1.5.75.75 0 0 1 0 1.5ZM4 17h16v1a2 2 0 0 1-2 2h-1v2a1 1 0 0 1-2 0v-2H9v2a1 1 0 0 1-2 0v-2H6a2 2 0 0 1-2-2v-1Z"/></svg>',
+      windows:'<svg class="visitor-icon" viewBox="0 0 24 24"><path fill="currentColor" d="M3 5.5 11 4.4v7H3zm9-1.3L21 3v8.4h-9zM3 12.6h8v7l-8-1.1zm9 0h9V21l-9-1.2z"/></svg>',
+      linux:'<span class="visitor-icon visitor-linux"></span>',
+      apple:'<svg class="visitor-icon" viewBox="0 0 24 24"><path fill="currentColor" d="M16.37 12.2c.02 2.15 1.89 2.86 1.91 2.87-.02.05-.3 1.03-.98 2.03-.59.87-1.2 1.73-2.16 1.75-.94.02-1.25-.56-2.34-.56s-1.43.54-2.32.58c-.93.04-1.64-.94-2.24-1.81-1.22-1.77-2.15-5.01-.9-7.2.62-1.09 1.74-1.78 2.96-1.8.92-.02 1.79.62 2.34.62.55 0 1.59-.77 2.68-.66.46.02 1.75.19 2.58 1.43-.07.04-1.54.9-1.53 2.75ZM14.6 6.3c.49-.59.82-1.4.73-2.22-.71.03-1.57.48-2.08 1.07-.46.53-.86 1.35-.75 2.14.79.06 1.6-.4 2.1-.99Z"/></svg>',
+      generic:'<svg class="visitor-icon" viewBox="0 0 24 24"><path fill="currentColor" d="M4 5h16v11H4zM2 18h20v2H2z"/></svg>'
+    };
+    document.querySelectorAll('[data-platform-icon]').forEach(el=>el.innerHTML=icons[p]);
+  }
   function applyLang(){
     const h=document.documentElement;h.lang=lang;h.dir=lang==='ar'?'rtl':'ltr';
     $$('[data-i18n]').forEach(el=>{el.innerHTML=t(el.dataset.i18n)});
@@ -74,6 +95,7 @@
     });
   }
 
+  renderPlatformIcons();
   applyLang();
   applyThemeShots();
   initScrollMotion();

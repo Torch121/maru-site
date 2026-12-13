@@ -167,3 +167,5 @@ html{scrollbar-width:thin}
 
 
 .platform-icons{display:inline-flex!important;align-items:center;gap:.25rem}.platform-icon{display:block!important;width:20px;height:20px;flex:none}.linux-icon{display:block!important;width:20px;height:20px;flex:none;background:currentColor;mask:url("linux-tux.svg") center/contain no-repeat}
+
+.platform-icon-slot{display:inline-flex;align-items:center;justify-content:center;flex:none}.visitor-icon{display:block;width:20px;height:20px;flex:none}.visitor-linux{background:currentColor;mask:url("linux-tux.svg") center/contain no-repeat}
