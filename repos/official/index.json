@@ -32,14 +32,14 @@
     {
       "id": "site.witanime.source",
       "name": "WitAnime",
-      "version": 2,
+      "version": 3,
       "versionName": "1.1.0",
       "pluginApi": ">=1.0 <2.0",
       "minHostApi": 1,
       "lang": "ar",
       "description": "WitAnime (witanime.site) Arabic anime provider supporting YonaPlay/Dotplay, Videas, HGCloud, Videa, MP4Upload, OK.ru, 4shared, and Mega streams.",
       "download": "plugins/witanime-plugin.zip",
-      "sha256": "200a0c90e6eb05b34b9e46d0ac9e1e29e79704db86310d5dd58bc0b4dfc24a13"
+      "sha256": "8533815555443f75adf4e8f43987b2a9c1b8a4be5f6b4502031be74b7fab8249"
     },
     {
       "id": "to.comix.source",
@@ -145,5 +145,5 @@
   ],
   "publicKey": "zmlzT12kpIMa1RzrYaYYXtMvP9tBjcWMOwEbON+HC8s=",
   "publicKeyHint": "F696:72CC:D242:9CF4:EDFA:A3FF:2A5F:BB3D:B6E4:BE66:DFB1:FA0C:F5B1:2DA3:1FC7:CBAD",
-  "signature": "UqG3Td+9y59BAP/4B6wzKDhbCSjzr5sqgzd0JLzebiyjTrVaXFbziPL4Muvj2eIRrPWD3y7TmIT72TovElGsDw=="
+  "signature": "Ui2EEBhdrnDKg3Hq04OrxNWjtx03VXVR40aDng7duKZ4de73vrSXqHMVSYUT+vBLDnEHJbtfa445lybzR8PzBw=="
 }
