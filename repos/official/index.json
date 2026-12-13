@@ -68,18 +68,6 @@
       "mediaType": "manga"
     },
     {
-      "id": "maru.reference.http",
-      "name": "Reference HTTP+HTML Source",
-      "version": 1,
-      "versionName": "1.0.0",
-      "pluginApi": ">=1.0 <2.0",
-      "minHostApi": 1,
-      "lang": "en",
-      "description": "Reference plugin demonstrating host.http, host.html, and host.settings.",
-      "download": "plugins/reference-plugin.zip",
-      "sha256": "bdc26de177332a5c118fe0ac802de3a60185e281906fbd1d14b50a282e953e65"
-    },
-    {
       "id": "fm.anikoto.source",
       "name": "AniKoto",
       "version": 1,
@@ -197,5 +185,5 @@
   ],
   "publicKey": "zmlzT12kpIMa1RzrYaYYXtMvP9tBjcWMOwEbON+HC8s=",
   "publicKeyHint": "F696:72CC:D242:9CF4:EDFA:A3FF:2A5F:BB3D:B6E4:BE66:DFB1:FA0C:F5B1:2DA3:1FC7:CBAD",
-  "signature": "2ETO0mg995gjqlFYx3t4lQAI0hJX7k4pkq/0UC4y+y3U9YoZbBvAHtP/EQ0+KTgfIacAAprorNc5NbNWibsPAw=="
+  "signature": "D6f+79jwjzbgcZ1O33KztTKYv2P3Di9QVmAnab6p9Dtr3MOkUq51YkUqrb9g++ZHpLNInKjyWLUfvRpyxzDzDg=="
 }
