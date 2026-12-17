@@ -70,14 +70,14 @@
     {
       "id": "fm.anikoto.source",
       "name": "AniKoto",
-      "version": 1,
-      "versionName": "1.0.0",
+      "version": 3,
+      "versionName": "1.0.2",
       "pluginApi": ">=1.0 <2.0",
       "minHostApi": 1,
       "lang": "en",
-      "description": "AniKoto (anikototv.bz) anime provider supporting SUB/DUB, MegaPlay streams, and encrypted HLS sources.",
+      "description": "AniKoto (anikototv.bz, anikototv.se, anikoto.me, anikoto.net) anime provider supporting SUB/DUB, MegaPlay streams, and encrypted HLS sources.",
       "download": "plugins/anikoto-plugin.zip",
-      "sha256": "6af5f3aabf0dfc34a937aa1e366f9aae85c811a187c8e5816bf21a958cc102f3"
+      "sha256": "cfcedf9873f395e72c8b45ea46159903d8e4b80993cf250495df4be6972834f9"
     },
     {
       "id": "fm.anilight.source",
@@ -198,5 +198,5 @@
   ],
   "publicKey": "zmlzT12kpIMa1RzrYaYYXtMvP9tBjcWMOwEbON+HC8s=",
   "publicKeyHint": "F696:72CC:D242:9CF4:EDFA:A3FF:2A5F:BB3D:B6E4:BE66:DFB1:FA0C:F5B1:2DA3:1FC7:CBAD",
-  "signature": "HCaTfcWx59iPq9RDxCB326sMtfNJw7INjbiQYvWvUuwCB86Ubsyo1ZHF5vxJ4kfqOnQMJwqBgUyhcjpera57Bg=="
+  "signature": "aMQbh0H0qPInA9OiX6MpkTTjaPJS6qLbXSHYYsUgnNyBzADN0OKlqxpS+GOP+fxBeX61eju5xkJVrK6FWVK7DQ=="
 }
