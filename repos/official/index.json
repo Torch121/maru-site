@@ -198,17 +198,17 @@
     {
       "id": "me.xanime.source",
       "name": "Xanime",
-      "version": 1,
+      "version": 2,
       "versionName": "1.0.0",
       "pluginApi": ">=1.0 <2.0",
       "minHostApi": 1,
       "lang": "en",
       "description": "Xanime (xanime.me) anime provider supporting SUB/DUB, HLS streams, VTT subtitles, and intro/outro skip markers.",
       "download": "plugins/xanime-plugin.zip",
-      "sha256": "13ee0be2b61f79f0a74ddeb0462a3b39dfe2cc5411f925f74d7817b42002f2a2"
+      "sha256": "3029eba7a03bfb09fdc883f954902bb099fa5488d5017c7a9b67bb97486128c9"
     }
   ],
   "publicKey": "zmlzT12kpIMa1RzrYaYYXtMvP9tBjcWMOwEbON+HC8s=",
   "publicKeyHint": "F696:72CC:D242:9CF4:EDFA:A3FF:2A5F:BB3D:B6E4:BE66:DFB1:FA0C:F5B1:2DA3:1FC7:CBAD",
-  "signature": "FSXSXFy2QgTj9NoRckBcez5Vu1oqYlRzHdua8aHJF0pLZuguhDSIMomp8faKQU7hhs4vK+5ycNJ/7cMImBcTDQ=="
+  "signature": "oNwmTdh7De0ref5++Ui2pyZlc3leTXJvUY3SHXp01ukNi6XFsGtuFmlHaDyiT7jCN0/L1+x9MmKz7f1VoZ+cDA=="
 }
