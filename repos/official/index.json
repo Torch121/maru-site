@@ -194,9 +194,21 @@
       "download": "plugins/mangadar-plugin.zip",
       "sha256": "49a7e500d93163b93972360874ce9b9a98820e7a85ef0b7165327ca0ec7cb1ed",
       "mediaType": "manga"
+    },
+    {
+      "id": "me.xanime.source",
+      "name": "Xanime",
+      "version": 1,
+      "versionName": "1.0.0",
+      "pluginApi": ">=1.0 <2.0",
+      "minHostApi": 1,
+      "lang": "en",
+      "description": "Xanime (xanime.me) anime provider supporting SUB/DUB, HLS streams, VTT subtitles, and intro/outro skip markers.",
+      "download": "plugins/xanime-plugin.zip",
+      "sha256": "13ee0be2b61f79f0a74ddeb0462a3b39dfe2cc5411f925f74d7817b42002f2a2"
     }
   ],
   "publicKey": "zmlzT12kpIMa1RzrYaYYXtMvP9tBjcWMOwEbON+HC8s=",
   "publicKeyHint": "F696:72CC:D242:9CF4:EDFA:A3FF:2A5F:BB3D:B6E4:BE66:DFB1:FA0C:F5B1:2DA3:1FC7:CBAD",
-  "signature": "aMQbh0H0qPInA9OiX6MpkTTjaPJS6qLbXSHYYsUgnNyBzADN0OKlqxpS+GOP+fxBeX61eju5xkJVrK6FWVK7DQ=="
+  "signature": "FSXSXFy2QgTj9NoRckBcez5Vu1oqYlRzHdua8aHJF0pLZuguhDSIMomp8faKQU7hhs4vK+5ycNJ/7cMImBcTDQ=="
 }
