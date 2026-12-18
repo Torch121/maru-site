@@ -1,0 +1,31 @@
+# Maru
+
+> Maru is a free anime and manga app for Android and Linux. It lets you discover and watch anime, read manga and manhwa, download episodes and chapters, and track your progress and scores with AniList and MyAnimeList — all in one app. Maru has no built-in content sources: users bring their own sources through plugins installed from repositories they trust. Maru does not host or provide any content.
+
+The name "Maru" comes from Japanese maru (まる / 丸), meaning "all" / the whole circle — everything an otaku needs (anime, manga, manhwa and tracking) combined in one app.
+
+Official website: https://itsmaru.com/
+Download (Android and Linux builds): https://github.com/Torch121/Maru-releases/releases
+GitHub: https://github.com/Torch121/Maru-releases
+
+## Key facts
+
+- Platforms: Android 8.0 or newer; 64-bit Linux (.deb and AppImage; Ubuntu 24.04 or newer recommended)
+- Price: free
+- Languages: English and Arabic (interface and website)
+- Tracking: AniList and MyAnimeList are both supported (sync progress and scores)
+- Watching: HLS, DASH and MP4 streams, subtitles, quality switching, Skip Intro, Picture-in-Picture
+- Reading: manga and manhwa in page mode or long-strip mode, online or offline
+- Downloads: episodes and chapters can be downloaded
+- Sources: none built in. Content sources come from plugins the user installs or plugin repositories the user adds. Availability of each source depends on its website and is not guaranteed.
+- Official plugin repository index: https://itsmaru.com/repos/official/index.json
+- Updates: new builds on GitHub Releases, via Obtainium, or in-app (Settings → Advanced → Check for App Updates)
+- Bug reports: GitHub issues; security problems privately via GitHub Security Advisories
+
+## FAQ
+
+- Is Maru free? Yes. The Android and Linux builds on GitHub Releases are free to download.
+- Which platforms are supported? Android 8.0 and newer, and 64-bit Linux (.deb and AppImage on GitHub Releases; Ubuntu 24.04 or newer recommended).
+- Does Maru include content sources? No. Sources come from plugins you install or repositories you add.
+- How do I update Maru? Get new builds from GitHub Releases, add the repository to Obtainium, or use Settings, Advanced, Check for App Updates.
+- Where do I report a bug? Open an issue on GitHub. Report security problems privately through GitHub Security Advisories.
