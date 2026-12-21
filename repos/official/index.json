@@ -6,14 +6,14 @@
     {
       "id": "fm.hianime.source",
       "name": "HiAnime",
-      "version": 1,
+      "version": 2,
       "versionName": "1.0.0",
       "pluginApi": ">=1.0 <2.0",
       "minHostApi": 1,
       "lang": "en",
       "description": "HiAnime (hianime.fm) anime provider supporting SUB/DUB, ZokoAnime, and MegaPlay streams.",
       "download": "plugins/hianime-plugin.zip",
-      "sha256": "0a92f041af5852cc3530b51beee2835c9c260590da44041142af0a3cda7b0e76"
+      "sha256": "960326b3f5bf61e9382cf4384067397d0419dcced707757c8656b10fb4198e38"
     },
     {
       "id": "to.nekobt.source",
@@ -32,14 +32,14 @@
     {
       "id": "site.witanime.source",
       "name": "WitAnime",
-      "version": 3,
+      "version": 5,
       "versionName": "1.1.0",
       "pluginApi": ">=1.0 <2.0",
       "minHostApi": 1,
       "lang": "ar",
       "description": "WitAnime (witanime.site) Arabic anime provider supporting YonaPlay/Dotplay, Videas, HGCloud, Videa, MP4Upload, OK.ru, 4shared, and Mega streams.",
       "download": "plugins/witanime-plugin.zip",
-      "sha256": "8533815555443f75adf4e8f43987b2a9c1b8a4be5f6b4502031be74b7fab8249"
+      "sha256": "f75416b9bf7743c7ef5ed9469a4d2afb01f5d1bdb5c205d737d64a22c242abfa"
     },
     {
       "id": "to.comix.source",
@@ -70,38 +70,38 @@
     {
       "id": "fm.anikoto.source",
       "name": "AniKoto",
-      "version": 3,
+      "version": 4,
       "versionName": "1.0.2",
       "pluginApi": ">=1.0 <2.0",
       "minHostApi": 1,
       "lang": "en",
       "description": "AniKoto (anikototv.bz, anikototv.se, anikoto.me, anikoto.net) anime provider supporting SUB/DUB, MegaPlay streams, and encrypted HLS sources.",
       "download": "plugins/anikoto-plugin.zip",
-      "sha256": "cfcedf9873f395e72c8b45ea46159903d8e4b80993cf250495df4be6972834f9"
+      "sha256": "824739b607090f49f9bde3b2ef3f78845d24e9f7f012e7d1925c912c124019f9"
     },
     {
       "id": "fm.anilight.source",
       "name": "AniLight",
-      "version": 1,
+      "version": 2,
       "versionName": "1.0.0",
       "pluginApi": ">=1.0 <2.0",
       "minHostApi": 1,
       "lang": "en",
       "description": "AniLight (anilight.live) anime provider with SUB/DUB streams and VTT subtitles.",
       "download": "plugins/anilight-plugin.zip",
-      "sha256": "2f203dced611f009860ec76aa38fb86ad36560969d7506b5c847594235e6a488"
+      "sha256": "e1b996579c91bfc7c4d9c82fe4fe419fc93f185ba8fbf984b1368736adfe59d8"
     },
     {
       "id": "fm.anipm.source",
       "name": "Ani.pm",
-      "version": 1,
+      "version": 2,
       "versionName": "1.0.0",
       "pluginApi": ">=1.0 <2.0",
       "minHostApi": 1,
       "lang": "en",
       "description": "Ani.pm (anipm.pk and backup domains) anime provider with SUB/DUB streams and VTT subtitles via the Ani.pm embed API.",
       "download": "plugins/anipm-plugin.zip",
-      "sha256": "a128dea1aa22571a8936c5fc792ac8cb62b58d079050b891669d4c01092fdaf7"
+      "sha256": "419186cac28284def9fb89f7fa76338151f78aed1a46429ba89a142649a47de5"
     },
     {
       "id": "to.nyaa.source",
@@ -198,17 +198,82 @@
     {
       "id": "me.xanime.source",
       "name": "Xanime",
-      "version": 3,
+      "version": 4,
       "versionName": "1.0.0",
       "pluginApi": ">=1.0 <2.0",
       "minHostApi": 1,
       "lang": "en",
       "description": "Xanime (xanime.me) anime provider supporting SUB/DUB, HLS streams, VTT subtitles, and intro/outro skip markers.",
       "download": "plugins/xanime-plugin.zip",
-      "sha256": "2bf4323b2c23fb87ef2c6425f7faf8ccf06e5bd48437ddf01a187fbbd0637e93"
+      "sha256": "ed8cf23dbf8cae891e133f77948d783c514bf81c8c9da990707965a601202de8"
+    },
+    {
+      "id": "al.kaa.source",
+      "name": "KickAssAnime",
+      "version": 1,
+      "versionName": "1.0.0",
+      "pluginApi": ">=1.0 <2.0",
+      "minHostApi": 1,
+      "lang": "en",
+      "description": "KickAssAnime anime provider using its public JSON API: search and catalog browse (empty query), metadata, sub episode lists (multi-audio HLS incl. English), and VidStreaming HLS streams with multi-language soft subtitles.",
+      "download": "plugins/kickassanime-plugin.zip",
+      "sha256": "dab2f500666044bb287975285a0da55b62b7b82648a2d634bf1afc3480d54de7",
+      "mediaType": "anime"
+    },
+    {
+      "id": "com.mangakatana.source",
+      "name": "MangaKatana",
+      "version": 1,
+      "versionName": "1.0.0",
+      "pluginApi": ">=1.0 <2.0",
+      "minHostApi": 1,
+      "lang": "en",
+      "description": "MangaKatana manga, manhwa, and manhua provider using its classic HTML pages: paginated search (empty query = latest updates), metadata, full chapter list with release dates, and tokenized page image resolution from the reader page.",
+      "download": "plugins/mangakatana-plugin.zip",
+      "sha256": "f9a10cbacafc9b9480ba2cc3db3a7bc4869942d3b034ef93704f4ccbff9fdc45",
+      "mediaType": "manga"
+    },
+    {
+      "id": "com.weebcentral.source",
+      "name": "Weeb Central",
+      "version": 1,
+      "versionName": "1.0.0",
+      "pluginApi": ">=1.0 <2.0",
+      "minHostApi": 1,
+      "lang": "en",
+      "description": "Weeb Central manga, manhwa, and manhua provider using its HTMX endpoints: paginated search (empty query = latest updates), metadata, full chapter list with decimal chapters, and direct page resolution from its image CDNs.",
+      "download": "plugins/weebcentral-plugin.zip",
+      "sha256": "f97474c5a6a992b2097ab450c1d91cdec89a175196a9f3bba285e63630c9fc0e",
+      "mediaType": "manga"
+    },
+    {
+      "id": "moe.atsu.source",
+      "name": "Atsumaru",
+      "version": 1,
+      "versionName": "1.0.0",
+      "pluginApi": ">=1.0 <2.0",
+      "minHostApi": 1,
+      "lang": "en",
+      "description": "Atsumaru Manga, Manhwa, and Manhua provider using its JSON APIs: Typesense-backed search (empty query = popularity browse), metadata, official-upload-preferring chapter deduplication across scanlation groups, and direct page resolution from cdn.atsu.moe.",
+      "download": "plugins/atsumaru-plugin.zip",
+      "sha256": "54434bbd8e704c4cf6078926bbbb1c98880566f5c18a2a5240fb9814d5c20cd3",
+      "mediaType": "manga"
+    },
+    {
+      "id": "net.mangadot.source",
+      "name": "MangaDot",
+      "version": 1,
+      "versionName": "1.0.0",
+      "pluginApi": ">=1.0 <2.0",
+      "minHostApi": 1,
+      "lang": "en",
+      "description": "MangaDot Manga, Manhwa, and Manhua provider using its public JSON API: paginated search (empty query = latest updates), metadata, multi-language chapter deduplication (preferring English), and direct page resolution.",
+      "download": "plugins/mangadot-plugin.zip",
+      "sha256": "5d462261a545e5cf3b7c8b8c115db6a07f526b945f57ea805ea1f42875f49f41",
+      "mediaType": "manga"
     }
   ],
   "publicKey": "zmlzT12kpIMa1RzrYaYYXtMvP9tBjcWMOwEbON+HC8s=",
   "publicKeyHint": "F696:72CC:D242:9CF4:EDFA:A3FF:2A5F:BB3D:B6E4:BE66:DFB1:FA0C:F5B1:2DA3:1FC7:CBAD",
-  "signature": "7TzLqOHNO+v+khG/JrUjAKrCN1LyorMbiFYBGBrFoMQ2fQhMZhvG4YPmnbHaEt6li4xHTKEHru1jZWXTSW0rAA=="
+  "signature": "mzFebr17XCJH42i2JyyH3qCLEOuR2Sn4cSDOwwKV+1xIPCmtg6bh58f23xUTEmuO6OePbLs4hxO3WAC64re/BQ=="
 }
