@@ -32,14 +32,14 @@
     {
       "id": "site.witanime.source",
       "name": "WitAnime",
-      "version": 6,
-      "versionName": "1.1.1",
+      "version": 7,
+      "versionName": "1.1.2",
       "pluginApi": ">=1.0 <2.0",
       "minHostApi": 1,
       "lang": "ar",
       "description": "WitAnime (witanime.site) Arabic anime provider supporting YonaPlay/Dotplay, Videas, HGCloud, Videa, MP4Upload, OK.ru, 4shared, and Mega streams.",
       "download": "plugins/witanime-plugin.zip",
-      "sha256": "0b7f5c99a5a27393402742f305c404b81697740fe02bc9fe6e505e449e8fbe86"
+      "sha256": "a4847cbdbb32885eec597037a0320fce1058eddc35be85ec0cd4a617612617c5"
     },
     {
       "id": "to.comix.source",
@@ -70,14 +70,14 @@
     {
       "id": "fm.anikoto.source",
       "name": "AniKoto",
-      "version": 4,
-      "versionName": "1.0.2",
+      "version": 5,
+      "versionName": "1.0.3",
       "pluginApi": ">=1.0 <2.0",
       "minHostApi": 1,
       "lang": "en",
       "description": "AniKoto (anikototv.bz, anikototv.se, anikoto.me, anikoto.net) anime provider supporting SUB/DUB, MegaPlay streams, and encrypted HLS sources.",
       "download": "plugins/anikoto-plugin.zip",
-      "sha256": "824739b607090f49f9bde3b2ef3f78845d24e9f7f012e7d1925c912c124019f9"
+      "sha256": "6fd59c1b3dbde787196a29b55160e5181de37c4e6b34adcdd98ae1dca3ebbe2c"
     },
     {
       "id": "fm.anilight.source",
@@ -210,14 +210,14 @@
     {
       "id": "al.kaa.source",
       "name": "KickAssAnime",
-      "version": 1,
-      "versionName": "1.0.0",
+      "version": 2,
+      "versionName": "1.0.1",
       "pluginApi": ">=1.0 <2.0",
       "minHostApi": 1,
       "lang": "en",
       "description": "KickAssAnime anime provider using its public JSON API: search and catalog browse (empty query), metadata, sub episode lists (multi-audio HLS incl. English), and VidStreaming HLS streams with multi-language soft subtitles.",
       "download": "plugins/kickassanime-plugin.zip",
-      "sha256": "dab2f500666044bb287975285a0da55b62b7b82648a2d634bf1afc3480d54de7",
+      "sha256": "afcd584cded835ab4c000a6d45cb41d0b1768ae2d42d5887ab44593bf98912f0",
       "mediaType": "anime"
     },
     {
@@ -275,5 +275,5 @@
   ],
   "publicKey": "zmlzT12kpIMa1RzrYaYYXtMvP9tBjcWMOwEbON+HC8s=",
   "publicKeyHint": "F696:72CC:D242:9CF4:EDFA:A3FF:2A5F:BB3D:B6E4:BE66:DFB1:FA0C:F5B1:2DA3:1FC7:CBAD",
-  "signature": "acK32lE0xpTNw/eozqLPpXuKUyQtB4ax3e5Pl49KXtp67NRP1wiiN5xeOGfjnTyfgT6JyHrjQioqquHRlTHBBw=="
+  "signature": "sR9XGVAICX2qt5J9Y2YIks49YJk5YZ6QnJF8mkDU7B63DTo7swMygdl5uLeSezAd6TLCO25E7/R3dIFePuEVDg=="
 }
