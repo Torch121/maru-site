@@ -6,14 +6,15 @@
     {
       "id": "fm.hianime.source",
       "name": "HiAnime",
-      "version": 2,
+      "version": 3,
       "versionName": "1.0.0",
       "pluginApi": ">=1.0 <2.0",
       "minHostApi": 1,
       "lang": "en",
       "description": "HiAnime (hianime.fm) anime provider supporting SUB/DUB, ZokoAnime, and MegaPlay streams.",
       "download": "plugins/hianime-plugin.zip",
-      "sha256": "960326b3f5bf61e9382cf4384067397d0419dcced707757c8656b10fb4198e38"
+      "sha256": "c4ac0c039c3f2413f513bafe11a551945dfab2ec88bc1c308080767a1e0d834c",
+      "mediaType": "anime"
     },
     {
       "id": "to.nekobt.source",
@@ -32,14 +33,15 @@
     {
       "id": "site.witanime.source",
       "name": "WitAnime",
-      "version": 7,
+      "version": 8,
       "versionName": "1.1.2",
       "pluginApi": ">=1.0 <2.0",
       "minHostApi": 1,
       "lang": "ar",
       "description": "WitAnime (witanime.site) Arabic anime provider supporting YonaPlay/Dotplay, Videas, HGCloud, Videa, MP4Upload, OK.ru, 4shared, and Mega streams.",
       "download": "plugins/witanime-plugin.zip",
-      "sha256": "a4847cbdbb32885eec597037a0320fce1058eddc35be85ec0cd4a617612617c5"
+      "sha256": "7240510b66fb0b5ff9ac7a3989fec1eb5375cc396ae4239fdbdac9035775cf81",
+      "mediaType": "anime"
     },
     {
       "id": "to.comix.source",
@@ -70,38 +72,41 @@
     {
       "id": "fm.anikoto.source",
       "name": "AniKoto",
-      "version": 5,
+      "version": 6,
       "versionName": "1.0.3",
       "pluginApi": ">=1.0 <2.0",
       "minHostApi": 1,
       "lang": "en",
       "description": "AniKoto (anikototv.bz, anikototv.se, anikoto.me, anikoto.net) anime provider supporting SUB/DUB, MegaPlay streams, and encrypted HLS sources.",
       "download": "plugins/anikoto-plugin.zip",
-      "sha256": "6fd59c1b3dbde787196a29b55160e5181de37c4e6b34adcdd98ae1dca3ebbe2c"
+      "sha256": "f0091b5f1ef558f0f95777826806b69dee94a365b6a626db519076770cde9519",
+      "mediaType": "anime"
     },
     {
       "id": "fm.anilight.source",
       "name": "AniLight",
-      "version": 2,
+      "version": 3,
       "versionName": "1.0.0",
       "pluginApi": ">=1.0 <2.0",
       "minHostApi": 1,
       "lang": "en",
       "description": "AniLight (anilight.live) anime provider with SUB/DUB streams and VTT subtitles.",
       "download": "plugins/anilight-plugin.zip",
-      "sha256": "e1b996579c91bfc7c4d9c82fe4fe419fc93f185ba8fbf984b1368736adfe59d8"
+      "sha256": "fc1220138afc8295b77371aef6da119b4dbaee3b1284d8e71f5d52718efada03",
+      "mediaType": "anime"
     },
     {
       "id": "fm.anipm.source",
       "name": "Ani.pm",
-      "version": 2,
+      "version": 3,
       "versionName": "1.0.0",
       "pluginApi": ">=1.0 <2.0",
       "minHostApi": 1,
       "lang": "en",
       "description": "Ani.pm (anipm.pk and backup domains) anime provider with SUB/DUB streams and VTT subtitles via the Ani.pm embed API.",
       "download": "plugins/anipm-plugin.zip",
-      "sha256": "419186cac28284def9fb89f7fa76338151f78aed1a46429ba89a142649a47de5"
+      "sha256": "eee1a109967961c5c80e57fa2a531d47acef8f59512f59f4249ce35b3c012240",
+      "mediaType": "anime"
     },
     {
       "id": "to.nyaa.source",
@@ -198,14 +203,15 @@
     {
       "id": "me.xanime.source",
       "name": "Xanime",
-      "version": 4,
+      "version": 5,
       "versionName": "1.0.0",
       "pluginApi": ">=1.0 <2.0",
       "minHostApi": 1,
       "lang": "en",
       "description": "Xanime (xanime.me) anime provider supporting SUB/DUB, HLS streams, VTT subtitles, and intro/outro skip markers.",
       "download": "plugins/xanime-plugin.zip",
-      "sha256": "ed8cf23dbf8cae891e133f77948d783c514bf81c8c9da990707965a601202de8"
+      "sha256": "880a59ae434da60179938f6f1cb47b43d83215b21035d3f9fdc5e3f5066dc280",
+      "mediaType": "anime"
     },
     {
       "id": "al.kaa.source",
@@ -271,9 +277,100 @@
       "download": "plugins/mangadot-plugin.zip",
       "sha256": "5d462261a545e5cf3b7c8b8c115db6a07f526b945f57ea805ea1f42875f49f41",
       "mediaType": "manga"
+    },
+    {
+      "id": "com.anime3rb.source",
+      "name": "Anime3rb",
+      "version": 4,
+      "versionName": "1.0.3",
+      "pluginApi": ">=1.0 <2.0",
+      "minHostApi": 1,
+      "lang": "ar",
+      "description": "Anime3rb Arabic-subbed anime provider (HTML scraping; search form GET /search?q=, title cards, /titles/{slug}, /episode/{slug}/{n}). Site is Cloudflare-challenged for non-browser clients; 403/challenge throws MARU_VERIFY_REQUIRED for in-app WebView verification. Desktop-browser investigation 2026-12-22: player iframe is gated by in-iframe Cloudflare Turnstile (stream withheld), but episode HTML carries per-quality Laravel signed download links https://anime3rb.com/download/{uuid}?expires=&signature= (~1 day expiry). stream() uses those as the primary path (1080p non-HEVC first, then 1080p HEVC, 720p, 480p; fresh page fetch per call, one refetch if links expired) and keeps Alpine/Livewire/vid3rb embed extraction only as fallback. Subtitles baked in. Pending device test of download-link playback.",
+      "download": "plugins/anime3rb-plugin.zip",
+      "sha256": "370b1c9b2bf285edec3f89d5d9240cc6113b58354ea90541df461c8596295d55",
+      "mediaType": "anime"
+    },
+    {
+      "id": "io.mangak.source",
+      "name": "MangaK",
+      "version": 1,
+      "versionName": "1.0.0",
+      "pluginApi": ">=1.0 <2.0",
+      "minHostApi": 1,
+      "lang": "en",
+      "description": "MangaK manga, manhwa, and manhua provider using its JSON API (api.mangak.io) for search (empty query = browse), metadata, and chapter lists, with page images resolved from the chapter page HTML across its rotating tvzk/qvzr mirror hosts; images require a mangak.io Referer, emitted per page and top-level.",
+      "download": "plugins/mangak-plugin.zip",
+      "sha256": "3ff70c84a40653809384a8b954ed95cd457cc3d29a4e22ef176c3e06979fb3d1",
+      "mediaType": "manga"
+    },
+    {
+      "id": "me.animeheaven.source",
+      "name": "AnimeHeaven",
+      "version": 1,
+      "versionName": "1.0.0",
+      "pluginApi": ">=1.0 <2.0",
+      "minHostApi": 1,
+      "lang": "en",
+      "description": "AnimeHeaven anime provider (HTML scraping; search.php?s=, popular browse on empty query, anime.php?<id> details/episodes, gate.php with Cookie key=<md5> header). Direct hard-sub MP4 streams from sr/ct/ck/cv.animeheaven.me mirrors, single quality (usually 1080p), subtitles baked in. Long shows list only a subset of episodes on the site.",
+      "download": "plugins/animeheaven-plugin.zip",
+      "sha256": "e4d78a1d8fe2e844a6953e11a20de896a1395282bb5042a6e59603a40132864b",
+      "mediaType": "anime"
+    },
+    {
+      "id": "moe.chikari.source",
+      "name": "Chikari",
+      "version": 1,
+      "versionName": "1.0.0",
+      "pluginApi": ">=1.0 <2.0",
+      "minHostApi": 1,
+      "lang": "en",
+      "description": "Chikari Manga, Manhwa, and Manhua provider using its open JSON API: search (empty query = popularity browse via /api/series), metadata, official-scan-preferring chapter lists, and direct page resolution with dimensions from cdn.irakich.st.",
+      "download": "plugins/chikari-plugin.zip",
+      "sha256": "cc801b1489286412c6021523496a18ef7827fff612db0028d639aa97d1de9691",
+      "mediaType": "manga"
+    },
+    {
+      "id": "org.animegg.source",
+      "name": "ANIMEGG",
+      "version": 1,
+      "versionName": "1.0.0",
+      "pluginApi": ">=1.0 <2.0",
+      "minHostApi": 1,
+      "lang": "en",
+      "description": "ANIMEGG anime provider (SSR scrape, no account): search and A-Z browse (empty query), metadata, sub/dub episode lists (most recent 500 for long shows), and direct MP4 streams in 360p-1080p with fresh per-play tokens. Hard-subbed/dubbed, no soft subtitles.",
+      "download": "plugins/animegg-plugin.zip",
+      "sha256": "e3cd6b14c66997d09c3f2f3e875617c3f3eb45e27a19881767f0eb4771ef9ef5",
+      "mediaType": "anime"
+    },
+    {
+      "id": "org.mangataro.source",
+      "name": "MangaTaro",
+      "version": 1,
+      "versionName": "1.0.0",
+      "pluginApi": ">=1.0 <2.0",
+      "minHostApi": 1,
+      "lang": "en",
+      "description": "MangaTaro Manga, Manhwa, and Manhua provider using its JSON APIs (search, most-followed browse, token-signed chapter list, chapter-content page images from mangataro.yachts) with SSR title-page details. The chapter-list token secret comes from the site's public JS bundle; if the site rotates it, chapters will need a plugin update.",
+      "download": "plugins/mangataro-plugin.zip",
+      "sha256": "2839d7b4d4a3a4b5ff1b9531a76ced165d9ebc79aa25df830a9955bad134cb5f",
+      "mediaType": "manga"
+    },
+    {
+      "id": "to.anv.source",
+      "name": "anv",
+      "version": 1,
+      "versionName": "1.0.0",
+      "pluginApi": ">=1.0 <2.0",
+      "minHostApi": 1,
+      "lang": "en",
+      "description": "anv anime provider: catalog search/browse and metadata via anv's AniList-shaped /api/catalog (AniList GraphQL fallback), episode lists with titles/thumbnails, and Sub/Dub HLS streams (Pear/Orange/Banana) with multi-language soft subtitles from the signed /stream/ URLs on anv.to. Stream access needs the HttpOnly shiro_watch cookie set by an episode-page visit; the host per-plugin cookie jar stores and forwards it (exported into playback headers), and 403/challenge responses throw MARU_VERIFY_REQUIRED for in-app WebView verification.",
+      "download": "plugins/anv-plugin.zip",
+      "sha256": "cd6a8cb85a33f6a5b1fa6fa69b8a7a104abcdc9f129b60eb66682ee86db99466",
+      "mediaType": "anime"
     }
   ],
   "publicKey": "zmlzT12kpIMa1RzrYaYYXtMvP9tBjcWMOwEbON+HC8s=",
   "publicKeyHint": "F696:72CC:D242:9CF4:EDFA:A3FF:2A5F:BB3D:B6E4:BE66:DFB1:FA0C:F5B1:2DA3:1FC7:CBAD",
-  "signature": "sR9XGVAICX2qt5J9Y2YIks49YJk5YZ6QnJF8mkDU7B63DTo7swMygdl5uLeSezAd6TLCO25E7/R3dIFePuEVDg=="
+  "signature": "8QpfXWYIFYm/SNFuQY5S/7f0gSzGFgbs8tpV2b19Wok8B5JQBPIb9RC8WdgjzBgaYKj2ZfUbzzvQ5Echt5RqDA=="
 }
