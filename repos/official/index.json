@@ -670,14 +670,14 @@
     {
       "id": "com.animephoenix.source",
       "name": "Anime Phoenix",
-      "version": 5,
-      "versionName": "1.0.4",
+      "version": 6,
+      "versionName": "1.0.5",
       "pluginApi": ">=1.0 <2.0",
       "minHostApi": 1,
       "lang": "ar",
-      "description": "Anime Phoenix Arabic hard-subbed anime provider (WordPress; signed search API /api/search.php, /animes|movies/{slug}, /episodes/{slug}-episode-{n}). Watch servers are JS-driven buttons (VIP locked + free Suzaku/Ifrit/Garuda/Ryujin/Kitsune/Ouroboros/Bahamut/Leviathan Watch/DL) backed by an encrypted PxVault in the page (#px-vlt/#px-vk, ChaCha-style, decoded in-plugin, MAC verified); fallbacks: legacy data-server base64 JSON, generic button data-*/onclick/href payloads, Plyr/JSON-LD/direct media, admin-ajax fj_/px_ server-load actions. Site is Cloudflare-challenged for plain fetch; 403/challenge throws MARU_VERIFY_REQUIRED for in-app WebView verification. 1.0.4: season>1 slug probing (derive season-2 slug from season-1 result, verify detail title/season/episodes, synthesize only if verified; absent -> empty); 1.0.3: titles tagged 'Season N' from slug (host matching reads title only, never id), season-query wording-variant retries, empty instead of wrong-season when no exact hit; 1.0.2 exact-season ranking/filtering + episode slug filtering (device-confirmed stream in 1.0.1). Subtitles hard/burned-in.",
+      "description": "Anime Phoenix Arabic hard-subbed anime provider (WordPress; signed search API /api/search.php, /animes|movies/{slug}, /episodes/{slug}-episode-{n}). Watch servers are JS-driven buttons (VIP locked + free Suzaku/Ifrit/Garuda/Ryujin/Kitsune/Ouroboros/Bahamut/Leviathan Watch/DL) backed by an encrypted PxVault in the page (#px-vlt/#px-vk, ChaCha-style, decoded in-plugin, MAC verified); fallbacks: legacy data-server base64 JSON, generic button data-*/onclick/href payloads, Plyr/JSON-LD/direct media, admin-ajax fj_/px_ server-load actions. Site is Cloudflare-challenged for plain fetch; 403/challenge throws MARU_VERIFY_REQUIRED for in-app WebView verification. 1.0.5: Roman numeral seasons (II/III/IV/V), Part/Cour & Specials scoring, Romaji title_ar season/title/variant handling, unmarked Season 1 sibling tagging, cached search config with default public_key fallback on anti-theft shield, 5-probe cap with Roman suffixes, tighter episode slug filtering, FJ-EpPill fallback. 1.0.4: season>1 slug probing; 1.0.3: titles tagged 'Season N' from slug, empty instead of wrong-season; 1.0.2: exact-season ranking + episode slug filtering. Subtitles hard/burned-in.",
       "download": "plugins/anime-phoenix-plugin.zip",
-      "sha256": "257f7a8dada94931a5d0907a9b4659d2f2bd4e34280bf90cc79e58db1ff9dfd4",
+      "sha256": "4470f70515398dcd4f14c065dd1a322587849b68c2873d7a0c441020b200f382",
       "mediaType": "anime",
       "allowedHosts": [
         "anime-phoenix.com",
@@ -817,5 +817,5 @@
   ],
   "publicKey": "2Wi097JQssdGcknPjUS9Qi0AkhOpmVDgYhkmR2iRTFM=",
   "publicKeyHint": "B318:F811:466B:6C79:47C4:6DEA:3E6E:969F:7BD5:AA91:042A:28E7:0969:0315:2509:0629",
-  "signature": "BWxVLXwtrKnQXXP1GB6JmkJY5z9vWrHkQOXsLa9bJ60FYAUuZp+FYeiCb1vZpPbDNsqFUTy1wmnsLhxS88LlDQ=="
+  "signature": "Aai7Cn11Xtt0wg2yxQeGsiBhLpR9a6e5xqeXdNTam594aXbCL3ev4wpdtP68x/IAyIOmW9959oQ8m6iYHoOUCA=="
 }
